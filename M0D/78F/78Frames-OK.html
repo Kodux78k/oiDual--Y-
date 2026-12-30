@@ -1,7 +1,7 @@
 <html lang="pt-BR"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Infodose · 78Frames Solar Monolito</title>
+  <title>Infodose · 78Frames R11 · Nébula Night</title>
   <meta name="color-scheme" content="light">
   
   <link rel="apple-touch-icon" href="https://kodux78k.github.io/oiDual--Y-/M0D/78F/icon-192.png">
@@ -266,7 +266,7 @@ details.collapsavel.is-collapsed .acc-content {
       pointer-events: none;
     }
 
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 0; position: relative; z-index: 0; }
+    .wrapp { max-width: var(--max); margin: 0 auto; padding: 0; position: relative; z-index: 0; }
 
     .topbar {
       display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
@@ -2148,12 +2148,47 @@ body #drawerPanel select { background-color: #fff; }
 #mainHeroCard #frames-sfx-dot[aria-pressed="true"]::after{background:var(--kob-voice-primary);box-shadow:0 0 9px var(--kob-voice-primary)}
 #mainHeroCard #frames-theme-dot::after{background:#fff;box-shadow:0 0 0 1px #87919d}
 #mainHeroCard #frames-theme-dot[aria-pressed="true"]::after{background:#20283b}
-body[data-frames-theme="dark"]{--bg-page:#161b26;background-color:#161b26;color-scheme:dark}
-body[data-frames-theme="dark"] .bg-gradient-base{background:linear-gradient(180deg,#202634,#161b26)}
-body[data-frames-theme="dark"] .wrap,body[data-frames-theme="dark"] #drawerPanel{--bg-panel:#202634;--bg-panel-soft:rgba(32,38,52,.85);--ink:#eaf0fa;--text:#eaf0fa;--text-main:#eaf0fa;--text-soft:#b9c5d8;--text-muted:#aebbd0;--line:rgba(220,230,255,.18);color:var(--text)}
-body[data-frames-theme="dark"] #drawerPanel{background:#202634}
-body[data-frames-theme="dark"] #drawerPanel .panel-section,body[data-frames-theme="dark"] #drawerPanel button,body[data-frames-theme="dark"] #drawerPanel select,body[data-frames-theme="dark"] .wrap .badge,body[data-frames-theme="dark"] .wrap .nav-btn,body[data-frames-theme="dark"] .wrap .footer-quote{background:#293244;color:#eaf0fa}
+/* Δ7 · iFSw global sky × 78Frames local finish.
+   iFSw Z4 01-ifsw-01.css: --bg-day, --bg-sunset, --bg-night (original stops).
+   Nebula Pro dark panel: rgba(14,17,21,.72). Fog is a static CSS adaptation. */
+:root{
+  --frames-sky-day:radial-gradient(circle at 30% 20%,#ffffff 0%,#f2f8ff 18%,#d0e9ff 40%,#9ed0ff 65%,#6bb9ff 85%,#59a8ff 100%);
+  --frames-sky-sunset:linear-gradient(180deg,#fbcfe8 0%,#fb923c 22%,#4c1d95 62%,#111827 100%);
+  --frames-sky-night:radial-gradient(circle at 20% 0%,#0b1020 0%,#121c3b 40%,#1a237e 80%,#000000 100%);
+  --frames-global-sky:var(--frames-sky-day);
+  --frames-sky-accent:#4294be;
+}
+:root[data-theme="night"]{--frames-global-sky:var(--frames-sky-night);--frames-sky-accent:#8298e4}
+:root[data-theme="sunset"]{--frames-global-sky:var(--frames-sky-sunset);--frames-sky-accent:#ce865e}
+body[data-frames-theme]{
+  --frames-clouds:
+    radial-gradient(ellipse 82% 38% at 12% 18%,rgba(172,198,224,.22),transparent 78%),
+    radial-gradient(ellipse 95% 46% at 96% 54%,rgba(100,151,202,.20),transparent 76%),
+    radial-gradient(ellipse 90% 37% at 30% 96%,rgba(178,200,224,.15),transparent 80%);
+  --frames-local-veil:linear-gradient(180deg,rgba(250,252,255,.88),rgba(235,242,249,.85));
+  --frames-background:var(--frames-clouds),var(--frames-local-veil),var(--frames-global-sky);
+  background-color:#edf2f9;
+  background-image:var(--frames-background);
+  color-scheme:light;
+}
+body[data-frames-theme="dark"]{
+  --bg-page:#131c2c;
+  --frames-local-veil:linear-gradient(165deg,rgba(10,18,34,.56),rgba(14,25,43,.78) 68%,rgba(17,27,43,.84));
+  background-color:var(--bg-page);
+  color-scheme:dark;
+}
+/* Keep the existing fixed base and selected custom BG layer; no extra overlay/node. */
+body[data-frames-theme] .bg-gradient-base{background:var(--frames-background)}
+body[data-frames-theme="dark"] .wrap,body[data-frames-theme="dark"] #drawerPanel{
+  --bg-panel:#172238;--bg-panel-soft:rgba(14,17,21,.72);
+  --ink:#eaf0fa;--text:#eaf0fa;--text-main:#eaf0fa;--text-soft:#b9c5d8;--text-muted:#aebbd0;
+  --line:rgba(220,230,255,.18);color:var(--text)
+}
+body[data-frames-theme="dark"] #drawerPanel{background:#172238}
+body[data-frames-theme="dark"] #drawerPanel .panel-section,body[data-frames-theme="dark"] #drawerPanel button,body[data-frames-theme="dark"] #drawerPanel select,body[data-frames-theme="dark"] .wrap .badge,body[data-frames-theme="dark"] .wrap .nav-btn,body[data-frames-theme="dark"] .wrap .footer-quote{background:#23324a;color:#eaf0fa}
 body[data-frames-theme="dark"] .wrap .hero-content .btn-action{background:#eaf0fa;color:#141824;-webkit-text-fill-color:#141824}
+body[data-frames-theme="dark"] .fusion-card{background:rgba(14,17,21,.72)}
+#mainHeroCard #frames-theme-dot{border-color:var(--frames-sky-accent);touch-action:manipulation}
 
 /* ===== 14 · Summary ===== */
 #mainHeroCard > summary{flex-wrap:wrap;gap:8px}
@@ -4138,12 +4173,23 @@ luxara: "Luxara",
 <script id="frames-d7-sfx">
 (()=>{if(window.FramesD7SFX)return;
   const getHost=()=>{try{if(parent!==window&&parent.location.origin===location.origin&&frameElement?.matches('.session-window iframe.win-frame')&&parent.KOB_ARCH_BRIDGE&&parent.DualSFX)return parent;}catch(_){}return null;};
+  const stateHost=()=>{try{if(parent!==window&&parent.location.origin===location.origin&&location.origin!=='null'&&typeof parent.DualSFX?.get==='function'&&typeof parent.DualSFX?.set==='function')return parent;}catch(_){}return null;};
   let enabled=true,last=null,load=null;
   try{enabled=localStorage.getItem('di_sfxEnabled')!=='false';}catch(_){}
   window.KOBSonoro=window.KOBSonoro||{};
-  if(!window.DualSFX)window.DualSFX={get:()=>enabled,set(v){enabled=!!v;try{localStorage.setItem('di_sfxEnabled',String(enabled));}catch(_){}window.dispatchEvent(new CustomEvent('dual:sfx-change',{detail:{enabled}}));}};
+  function applySFX(v,persist=false){
+    const next=!!v, changed=enabled!==next;enabled=next;
+    if(persist)try{localStorage.setItem('di_sfxEnabled',String(enabled));}catch(_){}
+    refresh();
+    if(changed)window.dispatchEvent(new CustomEvent('dual:sfx-change',{detail:{enabled}}));
+  }
+  if(!window.DualSFX)window.DualSFX={get:()=>enabled,set(v,options={}){
+    const a=stateHost()?.DualSFX;
+    if(a){a.set(!!v,options);applySFX(a.get());}
+    else applySFX(v,options.persist!==false);
+  },toggle(){this.set(!this.get(),{silent:true});}};
   window.KOBLoadTone=window.KOBLoadTone||function(){if(window.Tone)return Promise.resolve(true);if(load)return load;load=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js';script.onload=()=>resolve(true);script.onerror=()=>{load=null;reject(Error('Tone.js indisponível'));};document.head.append(script);});return load;};
-  function refresh(){const btn=document.getElementById('frames-sfx-dot');if(!btn)return;const on=(getHost()?.DualSFX||window.DualSFX).get();btn.setAttribute('aria-label',on?'SFX ligado':'SFX desligado');btn.title=on?'SFX ligado':'SFX desligado';btn.setAttribute('aria-pressed',String(on));}
+  function refresh(){const btn=document.getElementById('frames-sfx-dot');if(!btn)return;const on=window.DualSFX.get();document.documentElement.dataset.sfx=on?'on':'off';btn.dataset.sfxActive=String(on);btn.setAttribute('aria-label',on?'SFX ligado':'SFX desligado');btn.title=on?'SFX ligado':'SFX desligado';btn.setAttribute('aria-pressed',String(on));}
   function change(id){if(!id)return;const key=String(id).toUpperCase(),host=getHost();
     if(last===key)return;last=key;
     if(host){const a=host.KOBLLUX?.getArchetypes?.().find(a=>a.id.toUpperCase()===key);
@@ -4152,9 +4198,18 @@ luxara: "Luxara",
     if(window.DualSFX.get())window.KOBTransition?.play(key).catch(()=>{});
   }
   window.FramesD7SFX={change,refresh,getHost};
-  const btn=document.getElementById('frames-sfx-dot');btn?.addEventListener('click',()=>{const a=getHost()?.DualSFX||window.DualSFX;a.set(!a.get(),{silent:true});refresh();});
-  window.addEventListener('storage',e=>{if(e.key==='di_sfxEnabled'){enabled=e.newValue!=='false';refresh();}});
-  window.addEventListener('focus',refresh);window.addEventListener('pageshow',refresh);const host=getHost();if(host){host.addEventListener('dual:sfx-change',refresh);window.addEventListener('pagehide',()=>host.removeEventListener('dual:sfx-change',refresh),{once:true});}refresh();
+  const btn=document.getElementById('frames-sfx-dot');
+  btn?.addEventListener('click',e=>{e.stopPropagation();window.DualSFX.set(!window.DualSFX.get(),{silent:true});});
+  function sync(){
+    const a=stateHost()?.DualSFX;
+    if(a)applySFX(a.get());
+    else try{applySFX(localStorage.getItem('di_sfxEnabled')!=='false');}catch(_){refresh();}
+  }
+  window.addEventListener('storage',e=>{if(e.key==='di_sfxEnabled'||e.key===null)sync();});
+  window.addEventListener('focus',sync);window.addEventListener('pageshow',sync);
+  const h=stateHost();
+  if(h){const ctrl=new AbortController();h.addEventListener('dual:sfx-change',sync,{signal:ctrl.signal});window.addEventListener('pagehide',e=>{if(!e.persisted)ctrl.abort();});}
+  sync();
 })();
 </script>
 <script id="frames-existing-transition-d7">
@@ -4369,7 +4424,87 @@ luxara: "Luxara",
 </script>
 
 <script id="frames-r4-theme">
-(()=>{const b=document.getElementById('frames-theme-dot');if(!b||b.dataset.bound)return;b.dataset.bound='1';let dark=false;try{dark=localStorage.getItem('frames.d7.theme')==='dark';}catch(e){}function apply(){document.body.dataset.framesTheme=dark?'dark':'light';b.setAttribute('aria-pressed',String(dark));b.title=dark?'Tema escuro':'Tema claro';b.setAttribute('aria-label',b.title+' — alternar');}b.addEventListener('click',()=>{dark=!dark;apply();try{localStorage.setItem('frames.d7.theme',dark?'dark':'light');}catch(e){}});apply();})();
+(()=>{
+  const W=window,root=document.documentElement,b=document.getElementById('frames-theme-dot');
+  if(!b||b.dataset.bound)return;b.dataset.bound='1';
+  const modes=['night','day','sunset'],keys=['di_themeMode','dual-theme'];
+  const normalize=v=>modes.includes(v)?v:v==='dark'?'night':v==='light'?'day':null;
+  const trusted=new Set([location.origin,'https://www.infodose.com.br','https://infodose.com.br','https://kodux78k.github.io']);
+  const parentOrigin=()=>{if(parent===W)return null;try{const o=parent.location.origin;if(o!=='null'&&trusted.has(o))return o;}catch(_){}try{const o=new URL(document.referrer).origin;if(o!=='null'&&trusted.has(o))return o;}catch(_){}return null;};
+  const host=()=>{try{if(parent!==W&&parentOrigin()===location.origin&&location.origin!=='null')return parent;}catch(_){}return null;};
+  const owner=()=>{const h=host();for(const a of [h?.DualTheme,h?.CobTheme])if(typeof a?.get==='function'&&typeof a?.set==='function')return a;return null;};
+  const read=k=>{try{return normalize(localStorage.getItem(k));}catch(_){return null;}};
+  const get=()=>normalize(root.dataset.theme)||'day';
+  const localKey='frames.d7.theme';
+  const validLocal=v=>v==='dark'||v==='light'?v:null;
+  let local='light';
+  try{local=validLocal(localStorage.getItem(localKey))||local;}catch(_){}
+  const labels={night:'Noite',day:'Dia',sunset:'Pôr do sol'};
+  const sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2"/>';
+  const moon='<path d="M20.8 14.1A9 9 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z"/>';
+  function paintLocal(){
+    document.body.dataset.framesTheme=local;
+    b.dataset.theme=get();b.dataset.localTheme=local;
+    b.setAttribute('aria-pressed',String(local==='dark'));
+    const label=(local==='dark'?'Nébula escuro':'Claro')+' · Céu '+labels[get()];
+    b.title=label+' — toque: tema local; segure: céu global';
+    b.setAttribute('aria-label',b.title);
+    const svg=b.querySelector('svg');if(svg&&svg.dataset.localTheme!==local){svg.innerHTML=local==='dark'?moon:sun;svg.dataset.localTheme=local;}
+    const meta=document.querySelector('meta[name="color-scheme"]');if(meta)meta.content=local;
+  }
+  function setLocal(v,persist=true){
+    const next=validLocal(v);if(!next)return false;
+    local=next;if(persist)try{localStorage.setItem(localKey,local);}catch(_){}
+    paintLocal();return true;
+  }
+  function apply(v,persist=false){
+    const mode=normalize(v);if(!mode)return false;
+    const changed=root.dataset.theme!==mode;
+    root.dataset.theme=mode;document.body.dataset.mode=mode;
+    paintLocal();
+    if(persist)try{for(const k of keys)localStorage.setItem(k,mode);}catch(_){}
+    if(changed)W.dispatchEvent(new CustomEvent('dual:theme-change',{detail:{theme:mode,mode}}));
+    return true;
+  }
+  function set(v){
+    const mode=normalize(v);if(!mode)return false;
+    const a=owner();
+    if(a){a.set(mode);return apply(normalize(a.get())||mode);}
+    apply(mode,true);
+    const o=parentOrigin();if(o)parent.postMessage({type:'KOB_SET_THEME',theme:mode},o);
+    return true;
+  }
+  W.DualTheme={modes,get,set,toggle:()=>set(modes[(modes.indexOf(get())+1)%modes.length])};
+  // One existing dot: short tap = local finish, deliberate hold = global sky.
+  let hold=null, pointer=null, held=false;
+  function cancelHold(){if(hold!==null){clearTimeout(hold);hold=null;}pointer=null;}
+  b.addEventListener('pointerdown',e=>{
+    if(e.button!==0||!e.isPrimary)return;
+    cancelHold();held=false;pointer={id:e.pointerId,x:e.clientX,y:e.clientY};
+    hold=setTimeout(()=>{hold=null;held=true;W.DualTheme.toggle();},650);
+  });
+  b.addEventListener('pointermove',e=>{if(pointer?.id===e.pointerId&&Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>12)cancelHold();});
+  for(const type of ['pointerup','pointercancel','pointerleave'])b.addEventListener(type,cancelHold);
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+  b.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(held&&e.detail!==0){held=false;return;}
+    held=false;
+    if(e.shiftKey){W.DualTheme.toggle();return;}
+    setLocal(local==='dark'?'light':'dark');
+  });
+  W.addEventListener('storage',e=>{
+    if(keys.includes(e.key)&&e.newValue!==null)apply(read(e.key));
+    else if(e.key===localKey){try{setLocal(validLocal(localStorage.getItem(localKey))||'light',false);}catch(_){}}
+  });
+  W.addEventListener('message',e=>{if(parent!==W&&e.source===parent&&e.origin===parentOrigin()&&e.data?.type==='KOB_THEME_CHANGE')apply(e.data.theme??e.data.mode);});
+  const h=host();
+  if(h){const ctrl=new AbortController();h.addEventListener('dual:theme-change',e=>apply(owner()?.get()??e.detail?.theme??e.detail?.mode),{signal:ctrl.signal});W.addEventListener('pagehide',e=>{if(!e.persisted)ctrl.abort();});}
+  W.addEventListener('pagehide',cancelHold);
+  W.addEventListener('pageshow',()=>{try{local=validLocal(localStorage.getItem(localKey))||local;}catch(_){}apply(owner()?.get()??read(keys[0])??read(keys[1])??get());});
+  const inherited=normalize(owner()?.get()??h?.document.documentElement.dataset.theme);
+  apply(inherited||read(keys[0])||read(keys[1])||read('theme')||'day',!inherited);
+})();
 </script>
 
 <script id="frames-r5-controls">
