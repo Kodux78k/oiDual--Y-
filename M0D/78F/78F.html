@@ -8,7 +8,13 @@
 
 <!-- Manifest -->
 
-  <style data-source="https://kodux78k.github.io/oiDual--Y-/M0D/78F/css/main-ovr.css">
+  
+  
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&amp;family=JetBrains+Mono:wght@400;700&amp;family=Montserrat:wght@800;900&amp;display=swap" rel="stylesheet">
+
+ 
+<style id="frames78-css-nanai">
+/* ===== 01 · Catálogo / overrides ===== */
 :root {
   --di-collapse-speed: 260ms;
   --di-soft-shadow: 0 10px 24px rgba(20, 24, 36, 0.08);
@@ -197,9 +203,9 @@ details.collapsavel.is-collapsed .acc-content {
 .infodose-layer.is-active { display: block; }
 .catalog-nav, .footer-quote { 
   display: none !important; }
-</style>
-  <style>
-    :root {
+
+/* ===== 02 · Catálogo / layout e background ===== */
+:root {
       --kob-voice-primary: #ff4fa3;
       --kob-voice-secondary: #2ab7ff;
       --kob-voice-accent: #6b7cff;
@@ -226,23 +232,14 @@ details.collapsavel.is-collapsed .acc-content {
       --drawer-width: 420px;
 
       --bg-opacity: 0.15;
-      --bg-blend: overlay;
-
-      --z-base: 0;
-      --z-content: 100;
-      --z-widget: 500;
-      --z-overlay: 1000;
-      --z-system: 5000;
+      --bg-blend: screen;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * { -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
     body {
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
       background: var(--bg-page);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
       position: relative;
     }
 
@@ -269,7 +266,7 @@ details.collapsavel.is-collapsed .acc-content {
       pointer-events: none;
     }
 
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 0; position: relative; z-index: 1; }
+    .wrapp { max-width: var(--max); margin: 0 auto; padding: 0; position: relative; z-index: 0; }
 
     .topbar {
       display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
@@ -409,7 +406,7 @@ details.collapsavel.is-collapsed .acc-content {
     }
     .kicker { font-size: 12px; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 900; color: var(--text-soft); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
     .kicker .line { height: 1px; flex: 1; background: linear-gradient(90deg, var(--line), transparent); }
-    .hero-title { font-size: clamp(38px, 4vw, 56px); line-height: 1.05; font-weight: 900; margin: 0 0 20px; letter-spacing: -0.04em; }
+    .hero-title { font-size: clamp(38px, 4vw, 56px); line-height: 1.05; margin: 0 0 20px; letter-spacing: -0.04em; }
     .hero-title span { background: linear-gradient(90deg, var(--kob-voice-primary), var(--kob-voice-secondary)); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .hero-desc { font-size: 18px; color: var(--text-soft); line-height: 1.6; margin-bottom: 30px; }
 
@@ -468,7 +465,7 @@ details.collapsavel.is-collapsed .acc-content {
       .drawer { width: min(94vw, 420px); }
     }
     @media (max-width: 600px) {
-      .wrap { padding: 14px 12px 46px; }
+      .wrap { padding: 14px 0 46px; }
       .topbar { flex-direction: column; align-items: stretch; }
       .nav-group { justify-content: space-between; }
       .hero-title { font-size: 32px; }
@@ -476,40 +473,17 @@ details.collapsavel.is-collapsed .acc-content {
       .fx-actions { grid-template-columns: 1fr; }
       .preset-grid, .bg-thumbs { grid-template-columns: repeat(2, 1fr); }
     }
-  </style>
-<style>
-        :root {
-          --z-base: 0;
-          --z-content: 100;
-          --z-widget: 500;
-          --z-overlay: 1000;
-          --z-system: 5000;
-        }
-      </style><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&amp;family=JetBrains+Mono:wght@400;700&amp;family=Montserrat:wght@800;900&amp;display=swap" rel="stylesheet"><style data-source="https://kodux78k.github.io/oiDual--Y-/M0D/78K-motor/css/main-v2.css">
 
-    /* ===== FUNDAÇÃO – VARIÁVEIS E RESET ===== */
+/* ===== 04 · Motor 78K / main-v2 ===== */
+/* ===== FUNDAÇÃO – VARIÁVEIS E RESET ===== */
     :root {
-      --bg-dark: #02040a;
       --ink: #eaf6ff;
-      --text-main: #f0f3f9;
-      --text-muted: #8b95a5;
       --font-main: 'Inter', sans-serif;
-
-      --kob-voice-primary: #f97316;      /* padrão Kodux */
-      --kob-voice-secondary: #b978ff;
-      --kob-voice-accent: #ffffff;
-      --kob-voice-bg-soft: color-mix(in srgb, var(--kob-voice-primary) 12%, transparent);
-      --border: color-mix(in srgb, var(--kob-voice-primary) 30%, rgba(255,255,255,0.08));
-      --panel-blur: blur(20px) saturate(180%);
-      --radius-lg: 24px;
-      --radius-md: 16px;
-      --radius-sm: 12px;
       --z-base: 0;
       --z-content: 100;
       --z-widget: 500;
       --z-overlay: 1000;
       --z-system: 5000;
-      --orb-speed: 7.8s;
     }
 
     /* 12 ARQUÉTIPOS – definições de cor (via data-arch) */
@@ -528,131 +502,80 @@ details.collapsavel.is-collapsed .acc-content {
     /* aliases para compatibilidade */
     body[data-arch="kodux"]   { --kob-voice-primary: #f97316; --kob-voice-secondary: #c2410c; }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
     body {
-      background-color: var(--bg-dark);
       background-image: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--kob-voice-primary) 15%, transparent) 0%, transparent 60%),
                         linear-gradient(180deg, #02040a 0%, #060913 100%);
-      color: var(--text-main);
       font-family: var(--font-main);
-      min-height: 100vh;
-      overflow-x: hidden;
-    overflow-y: auto;
       transition: background 0.8s ease;
     }
     ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    
     ::-webkit-scrollbar-thumb { background: var(--kob-voice-primary); border-radius: 3px; }
 
     /* ===== MOTOR 78K (cards principais) ===== */
     #root { min-height: 100vh; width: 100%; position: relative; z-index: var(--z-base); }
-    .container {
-      max-width: 900px; margin: 0 auto; padding: 40px 20px 120px;
-      display: flex; flex-direction: column; gap: 30px;
-    }
+    
     .fusion-card {
-      background: rgba(10,14,23,0.65); backdrop-filter: var(--panel-blur);
-      border: 1px solid var(--border); border-radius: var(--radius-lg);
-      padding: 32px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8);
-      position: relative; overflow: hidden;
+      background: rgba(10,14,23,0.65); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8);
     }
-    .fusion-card::before {
-      content: ''; position: absolute; top:0; left:0; right:0; height:1px;
-      background: linear-gradient(90deg, transparent, var(--kob-voice-primary), transparent);
-      opacity: 0.5;
-    }
-    .header-78k { display: flex; align-items: center; gap:20px; margin-bottom:24px; }
+    
+    .header-78k { margin-bottom:24px; }
     .logo-orb {
-      width:56px; height:56px; border-radius:50%;
       background: radial-gradient(circle at 30%30%, #fff, var(--kob-voice-primary));
-      box-shadow:0 0 25px color-mix(in srgb, var(--kob-voice-primary) 50%, transparent);
-      animation: orb-pulse 3s infinite alternate ease-in-out;
     }
     @keyframes orb-pulse { 0%{transform:scale(0.95);filter:brightness(0.9);} 100%{transform:scale(1.05);filter:brightness(1.2);} }
     .title-block h1 {
-      font-family:'Montserrat',sans-serif; font-weight:900; font-size:24px; text-transform:uppercase;
-      background: linear-gradient(to right, #fff, var(--text-muted)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      font-family:'Montserrat',sans-serif;
       margin:0 0 4px;
     }
-    .title-block p { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--kob-voice-primary); letter-spacing:2px; }
-    textarea {
-      width:100%; height:160px; background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.06);
-      border-radius:var(--radius-md); padding:18px; color:var(--text-main);
-      font-family:'JetBrains Mono',monospace; font-size:14px; line-height:1.6; resize:vertical;
-      outline:none; transition:all 0.3s ease;
+    .title-block p { font-family:'JetBrains Mono',monospace; }
+    textarea { background:rgba(0,0,0,0.4);
+      font-family:'JetBrains Mono',monospace;
     }
-    textarea:focus { border-color:var(--kob-voice-primary); box-shadow:0 0 0 3px var(--kob-voice-bg-soft); }
-    .controls-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
+    
+    
     @media (max-width:600px){ .controls-grid{grid-template-columns:1fr;} }
-    .input-group { display:flex; flex-direction:column; gap:8px; }
-    .input-group label { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); }
-    select {
-      width:100%; background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.06);
-      color:var(--text-main); padding:14px; border-radius:var(--radius-sm);
-      font-weight:600; outline:none; cursor:pointer;
+    
+    
+    select { background:rgba(0,0,0,0.4);
     }
-    select:focus { border-color:var(--kob-voice-primary); }
-    .checkbox-wrapper {
-      display:flex; align-items:center; gap:10px; height:100%; padding-top:18px; cursor:pointer;
-      user-select:none;
-    }
-    .checkbox-wrapper input[type="checkbox"] {
-      appearance:none; width:20px; height:20px; border:2px solid var(--border);
-      border-radius:6px; background:rgba(0,0,0,0.3); cursor:pointer; transition:all 0.2s;
+    
+    
+    .checkbox-wrapper input[type="checkbox"] { transition:all 0.2s;
     }
     .checkbox-wrapper input:checked { background:var(--kob-voice-primary); border-color:var(--kob-voice-primary); }
     .checkbox-wrapper input:checked::after { content:'✓'; display:flex; justify-content:center; color:#000; font-weight:900; }
-    .btn-generate {
-      width:100%; padding:16px; margin-top:24px; background:var(--kob-voice-primary);
-      color:#02040a; border:none; border-radius:var(--radius-sm); font-family:'Montserrat',sans-serif;
-      font-weight:900; font-size:14px; text-transform:uppercase; letter-spacing:2px; cursor:pointer;
-      transition:all 0.3s ease;
+    .btn-generate { font-family:'Montserrat',sans-serif;
     }
-    .btn-generate:hover { transform:translateY(-2px); box-shadow:0 10px 25px color-mix(in srgb, var(--kob-voice-primary) 40%, transparent); }
-    .output-area { display:flex; flex-direction:column; gap:16px; }
-    .para-block {
-      background:linear-gradient(90deg, var(--kob-voice-bg-soft), rgba(255,255,255,0.01));
-      border-left:3px solid var(--kob-voice-primary); padding:20px 24px;
-      border-radius:0 var(--radius-md) var(--radius-md) 0; font-size:15px; line-height:1.7;
-      opacity:0; transform:translateX(-20px); animation:slideFadeIn 0.5s ease-out forwards;
+    
+    
+    .para-block { padding:20px 24px; font-size:15px; line-height:1.7;
     }
     @keyframes slideFadeIn { to { opacity:1; transform:translateX(0); } }
     .arch-tag {
-      font-family:'JetBrains Mono',monospace; font-weight:800; color:var(--kob-voice-primary);
-      text-transform:uppercase; font-size:11px; letter-spacing:2px; display:inline-block;
-      margin-bottom:8px; background:rgba(0,0,0,0.3); padding:4px 10px; border-radius:6px;
-      border:1px solid var(--border);
+      font-family:'JetBrains Mono',monospace; display:inline-block;
+      margin-bottom:8px;
     }
-    .empty-state { text-align:center; padding:40px 20px; color:var(--text-muted); border:1px dashed var(--border); border-radius:var(--radius-md); background:rgba(0,0,0,0.2); }
-    .status-bar { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-muted); text-align:center; text-transform:uppercase; letter-spacing:3px; margin-top:10px; }
+    
+    .status-bar { font-family:'JetBrains Mono',monospace; }
 
     /* ===== HUD FLUTUANTE UNIFICADO (do Motor 78K) bottom:30px; left:50%; transform:translate3d(-50%,0,0);===== */
-    .symbol-bar {
-      position: fixed; 
-      z-index:9999; display:flex; align-items:center; gap:8px; padding:10px;
-      background:rgba(10,14,23,0.85); backdrop-filter:var(--panel-blur); border:1px solid var(--border);
-      border-radius:30px; box-shadow:0 10px 30px rgba(0,0,0,0.5); user-select:none; touch-action:none;
+    .symbol-bar { display:flex; align-items:center; gap:8px; padding:10px;
+      background:rgba(10,14,23,0.85);
       transition:opacity 0.35s ease, transform 0.1s ease-out;
     }
     .symbol-bar.idle { opacity:0.15; transform:translate3d(-50%,0,0) scale(0.92); }
     .symbol-bar:hover { opacity:1 !important; transform:translate3d(-50%,0,0) scale(1) !important; }
-    .drag-handle {
-      display:flex; align-items:center; justify-content:center; width:30px; height:44px;
-      cursor:grab; color:var(--text-muted); opacity:0.5; transition:opacity 0.2s;
-    }
-    .drag-handle::before { content:'⋮⋮'; font-size:18px; font-weight:bold; letter-spacing:-2px; }
-    .drag-handle:hover, .symbol-bar.dragging .drag-handle { opacity:1; color:var(--kob-voice-primary); }
-    .symbol-bar.dragging .drag-handle { cursor:grabbing; }
+    
+    
+    
+    
     .symbol-btn {
-      width:24px; height:24px; border-radius:22px; border:1px solid rgba(255,255,255,0.08);
-      background:rgba(0,0,0,0.4); color:var(--text-main); font-size:16px; cursor:pointer;
-      display:flex; align-items:center; justify-content:center; transition:all 0.2s ease;
+      width:24px; height:24px;
       flex-shrink:0;
     }
-    .symbol-btn:hover {
-      background:var(--kob-voice-bg-soft); border-color:var(--kob-voice-primary);
-      color:var(--kob-voice-primary); transform:translateY(-2px);
-    }
+    
     #btn-arch { padding:0; }
     .orb-microphone-container { width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
     .tts-orb-mini { width:28px; height:28px; position:relative; }
@@ -668,8 +591,7 @@ details.collapsavel.is-collapsed .acc-content {
     .speaking .orb-core { animation: orbSpin 2s linear infinite, orbPulse 0.5s ease-in-out infinite alternate; }
     @keyframes orbPulse { from { transform:scale(1); } to { transform:scale(1.15); } }
     .hud-info {
-      font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; padding:0 16px 0 8px;
-      border-left:1px solid rgba(255,255,255,0.1); color:var(--kob-voice-primary); letter-spacing:1px;
+      font-family:'JetBrains Mono',monospace;
       white-space:nowrap;
     }
 
@@ -757,8 +679,8 @@ details.collapsavel.is-collapsed .acc-content {
     @keyframes pulse-soft { 0%,100%{opacity:0.5;} 50%{opacity:0.9;} }
     @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
 
-    #toast-container { position:fixed; bottom:100px; left:50%; transform:translateX(-50%); z-index:10000; display:flex; flex-direction:column; gap:10px; pointer-events:none; }
-    .toast { background:var(--kob-voice-primary); color:#02040a; padding:12px 24px; border-radius:30px; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:1px; box-shadow:0 10px 25px rgba(0,0,0,0.5); animation:toastIn 0.3s forwards, toastOut 0.3s 2.7s forwards; }
+    
+    .toast { font-family:'JetBrains Mono',monospace; animation:toastIn 0.3s forwards, toastOut 0.3s 2.7s forwards; }
     @keyframes toastIn { from{opacity:0; transform:translateY(20px) scale(0.9);} to{opacity:1; transform:translateY(0) scale(1);} }
     @keyframes toastOut { to{opacity:0; transform:translateY(-20px);} }
   /* ============================================================
@@ -767,104 +689,64 @@ details.collapsavel.is-collapsed .acc-content {
    ============================================================ */
 
 /* KOBLLUX */
-body[data-arch="kobllux"], body[data-voice-arch="kobllux"] { 
-  --kob-voice-primary: #22D3EE; --kob-voice-secondary: #0E7C9E; 
-}
+
 
 /* KODUX */
-body[data-arch="kodux"], body[data-voice-arch="kodux"] { 
-  --kob-voice-primary: #F97316; --kob-voice-secondary: #C2410C; 
-}
+
 
 /* ATLAS */
-body[data-arch="atlas"], body[data-voice-arch="atlas"] { 
-  --kob-voice-primary: #38BDF8; --kob-voice-secondary: #1E3A8A; 
-}
+
 
 /* NOVA */
-body[data-arch="nova"], body[data-voice-arch="nova"] { 
-  --kob-voice-primary: #F72585; --kob-voice-secondary: #7209B7; 
-}
+
 
 /* VITALIS */
-body[data-arch="vitalis"], body[data-voice-arch="vitalis"] { 
-  --kob-voice-primary: #22C55E; --kob-voice-secondary: #166534; 
-}
+
 
 /* PULSE */
-body[data-arch="pulse"], body[data-voice-arch="pulse"] { 
-  --kob-voice-primary: #EC4899; --kob-voice-secondary: #831843; 
-}
+
 
 /* ARTEMIS */
-body[data-arch="artemis"], body[data-voice-arch="artemis"] { 
-  --kob-voice-primary: #A855F7; --kob-voice-secondary: #5B21B6; 
-}
+
 
 /* SERENA */
-body[data-arch="serena"], body[data-voice-arch="serena"] { 
-  --kob-voice-primary: #38BDF8; --kob-voice-secondary: #1E3A8A; 
-}
+
 
 /* KAOS */
-body[data-arch="kaos"], body[data-voice-arch="kaos"] { 
-  --kob-voice-primary: #FACC15; --kob-voice-secondary: #B45309; 
-}
+
 
 /* GENUS */
-body[data-arch="genus"], body[data-voice-arch="genus"] { 
-  --kob-voice-primary: #E5E7EB; --kob-voice-secondary: #4B5563; 
-}
+
 
 /* LUMINE */
-body[data-arch="lumine"], body[data-voice-arch="lumine"] { 
-  --kob-voice-primary: #FDE047; --kob-voice-secondary: #CA8A04; 
-}
+
 
 /* SOLUS */
-body[data-arch="solus"], body[data-voice-arch="solus"] { 
-  --kob-voice-primary: #0EA5E9; --kob-voice-secondary: #0369A1; 
-}
+
 
 /* RHEA */
-body[data-arch="rhea"], body[data-voice-arch="rhea"] { 
-  --kob-voice-primary: #22C55E; --kob-voice-secondary: #166534; 
-}
+
 
 /* AION */
-body[data-arch="aion"], body[data-voice-arch="aion"] { 
-  --kob-voice-primary: #4F46E5; --kob-voice-secondary: #3730A3; 
-}
+
 
 /* UNO */
-body[data-arch="uno"], body[data-voice-arch="uno"] { 
-  --kob-voice-primary: #F97316; --kob-voice-secondary: #C2410C; 
-}
+
 
 /* DUAL */
-body[data-arch="dual"], body[data-voice-arch="dual"] { 
-  --kob-voice-primary: #06B6D4; --kob-voice-secondary: #0E7C9E; 
-}
+
 
 /* TRINITY */
-body[data-arch="trinity"], body[data-voice-arch="trinity"] { 
-  --kob-voice-primary: #EC4899; --kob-voice-secondary: #831843; 
-}
+
 
 /* INFODOSE */
-body[data-arch="infodose"], body[data-voice-arch="infodose"] { 
-  --kob-voice-primary: #22C55E; --kob-voice-secondary: #166534; 
-}
+
 
 /* HORUS */
-body[data-arch="horus"], body[data-voice-arch="horus"] { 
-  --kob-voice-primary: #F59E0B; --kob-voice-secondary: #B45309; 
-}
+
 
 /* 🔵 NOVO — BLLUE */
-body[data-arch="bllue"], body[data-voice-arch="bllue"] { 
-  --kob-voice-primary: #3B82F6; --kob-voice-secondary: #1E40AF; 
-}
+
 
 
 /* ============================================================
@@ -1113,17 +995,9 @@ body[data-voice-arch="christos"]{
    Se as variáveis forem injetadas via style inline pela engine, 
    o CSS abaixo garante a aplicação correta.
    ============================================================ */
-:root {
-  /* Default Kodux */
-  --kob-voice-primary: #F97316;
-  --kob-voice-secondary: #C2410C;
-}
 
-#orbe, .voice-orb, .orb {
-  background: radial-gradient(circle at 30% 30%, var(--kob-voice-primary), var(--kob-voice-secondary));
-  box-shadow: 0 0 24px color-mix(in srgb, var(--kob-voice-primary) 55%, transparent);
-  transition: all 0.4s ease;
-}
+
+
 
 
 
@@ -1142,9 +1016,8 @@ body[data-voice-arch]{
     );
 }
 
-</style><style data-source="https://kodux78k.github.io/oiDual--Y-/M0D/78K-motor/css/main-0-1.css">
-
-    /* =========================================
+/* ===== 05 · Motor 78K / main-0-1 ===== */
+/* =========================================
        ATLAS - FUNDAÇÃO & VARIÁVEIS DO SISTEMA
        ========================================= */
     :root {
@@ -1320,7 +1193,7 @@ body[data-arch="bllue"], body[data-voice-arch="bllue"] {
 
 
     /* RESET & BASE */
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
 
     body {
       background-color: var(--bg-dark);
@@ -1328,7 +1201,6 @@ body[data-arch="bllue"], body[data-voice-arch="bllue"] {
         radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--kob-voice-primary) 15%, transparent) 0%, transparent 60%),
         linear-gradient(180deg, #02040a 0%, #060913 100%);
       color: var(--text-main);
-      font-family: 'Inter', sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
       transition: background 0.8s ease, --kob-voice-primary 0.5s ease;
@@ -1342,7 +1214,7 @@ body[data-arch="bllue"], body[data-voice-arch="bllue"] {
     /* =========================================
        RHEA - ESTRUTURA CARD & UI PRINCIPAL
        ========================================= */
-    .container {
+    .frames78-container {
       width: 100%;
       max-width: 900px;
       margin: 0 auto;
@@ -1354,14 +1226,11 @@ body[data-arch="bllue"], body[data-voice-arch="bllue"] {
 
     .fusion-card {
       background: rgba(10, 14, 23, 0.65);
-      backdrop-filter: var(--panel-blur);
-      -webkit-backdrop-filter: var(--panel-blur);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 32px;
       box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05);
       position: relative;
-      overflow: hidden;
       transition: border-color 0.4s ease;
     }
 
@@ -1557,7 +1426,7 @@ body[data-arch="bllue"], body[data-voice-arch="bllue"] {
       font-size: 13px; border: 1px dashed var(--border); border-radius: var(--radius-md); background: rgba(0,0,0,0.2);
     }
 
-    .status-bar { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); text-align: center; text-transform: uppercase; letter-spacing: 3px; margin-top: 10px; }
+    .status-bar { font-size: 11px; text-align: center; text-transform: uppercase; letter-spacing: 3px; margin-top: 10px; }
 
     /* =========================================
        NOVA - HUD MAGNÉTICO & TOASTS
@@ -1579,10 +1448,9 @@ body[data-arch="bllue"], body[data-voice-arch="bllue"] {
 
     .symbol-btn {
       width: 28px; height: 28px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.08);
-      background: rgba(0,0,0,0.4); color: var(--text-main); font-size: 16px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; outline: none;
+      background: rgba(0,0,0,0.4); color: var(--text-main); font-size: 16px; transition: all 0.2s ease; outline: none;
     }
-    .symbol-btn:hover { background: var(--kob-voice-bg-soft); border-color: var(--kob-voice-primary); color: var(--kob-voice-primary); transform: translateY(-2px); }
+    .symbol-btn:hover { background: var(--kob-voice-bg-soft); border-color: var(--kob-voice-primary); }
     
     .hud-info { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; padding: 0 16px 0 8px; border-left: 1px solid rgba(255,255,255,0.1); color: var(--kob-voice-primary); letter-spacing: 1px; }
 
@@ -2111,7 +1979,7 @@ body {
   font-family: 'JetBrains Mono', monospace;
 }
 
-</style><style data-source="https://kodux78k.github.io/oiDual--Y-/M0D/78K-motor/css/motor-369.css">
+/* ===== 06 · Ciclo 3697 ===== */
 /* Estilos complementares para o Motor 3·6·9 */
     .engine-controls {
       grid-column: 1 / -1;
@@ -2176,19 +2044,14 @@ body {
   gap: 5px;
 }
 
-</style><style>
-body{overflow-y:auto}
-
-</style>
-
- <style id="motor78k-human-style">
+/* ===== 08 · Motor nativo / humano e máquina ===== */
 #hudBar{left:var(--hud-inline-mid,50%);max-width:calc(100vw - 12px)}
 #hudBar #readOutput78K.is-active{background:var(--kob-voice-bg-soft,rgba(120,227,255,.1));border-color:var(--kob-voice-primary);color:var(--kob-voice-primary)}
 #hudBar #readOutput78K:disabled{opacity:.45;cursor:default}
 #hudBar #readOutput78K,#hudBar #pasteInput78K{min-height:44px;min-width:44px}
 #hudBar button:focus-visible,#humanMode78K:focus-visible{outline:2px solid var(--kob-voice-primary);outline-offset:2px}
 #outputCard > summary.accordion-header{display:grid;grid-template-columns:minmax(0,1fr) 32px;align-items:center;gap:4px 6px}
-#outputCard .native-output-heading{grid-row:1;grid-column:1;min-width:0;margin:0;font-size:24px;font-weight:700;line-height:1.2}
+#outputCard .native-output-heading{grid-row:1;grid-column:1;margin:0;font-size:24px;font-weight:700;line-height:1.2}
 #outputCard > summary > .indicator{grid-row:1;grid-column:2;margin:0;justify-self:end;align-self:center}
 #outputCard #humanMode78K{margin:4px auto 0}
 #hudBar{touch-action:auto}
@@ -2242,8 +2105,102 @@ body{overflow-y:auto}
 #outputContainer>.textbook78K :is(th,td){padding:.55em;border:1px solid color-mix(in srgb,currentColor 20%,transparent);text-align:left;vertical-align:top}
 #outputContainer>.textbook78K pre{white-space:pre;overflow:auto;max-width:100%;padding:.75em;border-radius:12px;background:var(--kob-voice-bg-soft,transparent);font-size:.82em}
 .hdn{display:none}
+
+/* ===== 09 · Rolagem compatível ===== */
+body{overflow-y:auto}
+
+/* ===== 10 · Compacto ===== */
+/* Somente no modo compacto. O restante do CSS original permanece intacto. */
+  body.di-compact #app-root > .hero { min-height: 0; }
+
+/* ===== 11 · Contraste light ===== */
+/* Catálogo e editor claros: tokens locais, sem afetar o HUD escuro. */
+body .wrap, body #drawerPanel {
+  --ink: #141824;
+  --text: #1f2430;
+  --text-main: #1f2430;
+  --text-muted: #526078;
+  --text-soft: #46536a;
+  color: var(--text);
+}
+body .wrap .hero-content .btn-action,
+body .wrap .hero-content .btn-action:hover,
+body .wrap .hero-content .btn-action:focus-visible {
+  background: #141824;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+}
+body .wrap .nav-btn, body .wrap .badge,
+body #drawerPanel button, body #drawerPanel select {
+  color: #1f2430;
+}
+body #drawerPanel select { background-color: #fff; }
+
+/* ===== 12 · Importação ===== */
+#mainHeroCard .frames-import-row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+#mainHeroCard .frames-import-btn{font:inherit;font-size:12px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:999px;padding:7px 12px;cursor:pointer}
+#frames-import-status{font-size:11px;overflow-wrap:anywhere}
+
+/* ===== 13 · Tema e SFX ===== */
+#mainHeroCard .frames-dot-group{display:inline-flex;gap:8px;align-items:center}
+#mainHeroCard .frames-control-dot{appearance:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--kob-voice-primary);background:transparent;display:inline-grid;place-items:center;cursor:pointer;padding:0}
+#mainHeroCard .frames-control-dot::after{content:"";width:12px;height:12px;border-radius:50%;background:#87919d}
+#mainHeroCard #frames-sfx-dot[aria-pressed="true"]::after{background:var(--kob-voice-primary);box-shadow:0 0 9px var(--kob-voice-primary)}
+#mainHeroCard #frames-theme-dot::after{background:#fff;box-shadow:0 0 0 1px #87919d}
+#mainHeroCard #frames-theme-dot[aria-pressed="true"]::after{background:#20283b}
+body[data-frames-theme="dark"]{--bg-page:#161b26;background-color:#161b26;color-scheme:dark}
+body[data-frames-theme="dark"] .bg-gradient-base{background:linear-gradient(180deg,#202634,#161b26)}
+body[data-frames-theme="dark"] .wrap,body[data-frames-theme="dark"] #drawerPanel{--bg-panel:#202634;--bg-panel-soft:rgba(32,38,52,.85);--ink:#eaf0fa;--text:#eaf0fa;--text-main:#eaf0fa;--text-soft:#b9c5d8;--text-muted:#aebbd0;--line:rgba(220,230,255,.18);color:var(--text)}
+body[data-frames-theme="dark"] #drawerPanel{background:#202634}
+body[data-frames-theme="dark"] #drawerPanel .panel-section,body[data-frames-theme="dark"] #drawerPanel button,body[data-frames-theme="dark"] #drawerPanel select,body[data-frames-theme="dark"] .wrap .badge,body[data-frames-theme="dark"] .wrap .nav-btn,body[data-frames-theme="dark"] .wrap .footer-quote{background:#293244;color:#eaf0fa}
+body[data-frames-theme="dark"] .wrap .hero-content .btn-action{background:#eaf0fa;color:#141824;-webkit-text-fill-color:#141824}
+
+/* ===== 14 · Summary ===== */
+#mainHeroCard > summary{flex-wrap:wrap;gap:8px}
+#mainHeroCard > summary .native-motor-title{flex:1 1 160px}
+#mainHeroCard > summary .frames-dot-group{flex:none;gap:5px;margin-inline-start:auto}
+#mainHeroCard > summary .frames-control-dot{color:var(--kob-voice-primary);width:30px;height:30px}
+#mainHeroCard > summary .frames-control-dot::after{display:none}
+#mainHeroCard > summary #frames-sfx-dot[aria-pressed="false"]{color:#87919d;opacity:.7}
+#mainHeroCard > summary #frames-sfx-dot[aria-pressed="true"]{box-shadow:0 0 8px color-mix(in srgb,var(--kob-voice-primary) 45%,transparent)}
+#mainHeroCard > summary #frames-theme-dot{color:inherit}
+#mainHeroCard > summary #frames-theme-dot[aria-pressed="true"]{background:rgba(127,127,127,.18)}
+
+/* ===== 15 · Nanai / títulos e status ===== */
+#outputContainer.frames78-content { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+#outputContainer .frames78-fractal-title { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; font-size: .88em; color: inherit; }
+#outputContainer > .para-block > summary { gap: 10px; }
+#outputCard .native-output-heading { min-width: 0; overflow-wrap: anywhere; }
+#fxStatus { overflow-wrap: anywhere; margin-block: 8px; }
 </style>
-<div class="container">
+</head>
+<body>
+<script id="frames78-storage">
+const Frames78Store = (() => {
+  const volatile = new Map();
+  return {
+    getItem(key) {
+      if (volatile.has(key)) return volatile.get(key);
+      try { return localStorage.getItem(key); } catch (_) { return null; }
+    },
+    setItem(key, value, memoryOnly = false) {
+      value = String(value);
+      if (!memoryOnly) {
+        try { localStorage.setItem(key, value); volatile.delete(key); return true; }
+        catch (_) {}
+      }
+      volatile.set(key, value);
+      return false;
+    },
+    removeItem(key) {
+      try { localStorage.removeItem(key); volatile.delete(key); }
+      catch (_) { volatile.set(key, null); }
+    },
+    isVolatile(key) { return volatile.has(key); }
+  };
+})();
+</script>
+<div class="frames78-container">
     <!-- Bloco Principal (Agora é um Acordeão) -->
     <main class="fusion-card motor78k-native-card">
       <div id="toast-container"></div>
@@ -2267,7 +2224,7 @@ body{overflow-y:auto}
 
         <div class="input-group">
           <textarea id="inputText" placeholder="Insira o texto original aqui. O motor usará a pontuação (. ! ?) para segmentar os fractais..."></textarea>
-          <div class="frames-import-row"><input type="file" id="frames-import-file" accept=".txt,.TXT,.md,.MD,.markdown,.MARKDOWN,text/plain,text/markdown" hidden><span id="frames-import-status" role="status"></span></div>
+          <div class="frames-import-row"><input type="file" id="frames-import-file" multiple accept=".txt,.TXT,.md,.MD,.markdown,.MARKDOWN,text/plain,text/markdown" hidden><span id="frames-import-status" role="status"></span></div>
         </div>
         
         <div class="controls-grid">
@@ -2441,7 +2398,7 @@ body{overflow-y:auto}
 
       <div class="output-wrapper">
 
-        <div id="outputContainer" class="output-area content">
+        <div id="outputContainer" class="output-area frames78-content">
 
           <div class="empty-state">
             Aguardando inserção de dados. O processamento ocorrerá na frequência selecionada.
@@ -2463,8 +2420,6 @@ body{overflow-y:auto}
     Sistema em repouso · Matrix Pronta
   </div>
 
-</div>
-
 
   <script id="motor78k-human-d7">
 (function() {
@@ -2481,7 +2436,7 @@ body{overflow-y:auto}
   // =========================================
   // 2. BASE DE ARQUÉTIPOS + USER
   // =========================================
-  const di_userNameRaw = localStorage.getItem("di_userName") || "";
+  const di_userNameRaw = Frames78Store.getItem("di_userName") || "";
   const userKey = di_userNameRaw.trim().toLowerCase();
   const displayUserName = di_userNameRaw.trim() || "User";
   
@@ -2580,16 +2535,16 @@ luxara: "Luxara",
   // =========================================
   // 3. MOTOR 3·6·9 (com persistência)
   // =========================================
-  let di_engineStep = parseInt(localStorage.getItem('kobllux_engine_step') || '0', 10);
-  let di_reverse = localStorage.getItem('kobllux_reverse_mode') === 'true';
-  let di_jump = parseInt(localStorage.getItem('kobllux_jump_step') || '0', 10);
-  let di_use3697 = localStorage.getItem('kobllux_cycle_3697') !== 'false';
+  let di_engineStep = parseInt(Frames78Store.getItem('kobllux_engine_step') || '0', 10);
+  let di_reverse = Frames78Store.getItem('kobllux_reverse_mode') === 'true';
+  let di_jump = parseInt(Frames78Store.getItem('kobllux_jump_step') || '0', 10);
+  let di_use3697 = Frames78Store.getItem('kobllux_cycle_3697') !== 'false';
 
   function saveEngineState() {
-    localStorage.setItem('kobllux_engine_step', String(di_engineStep));
-    localStorage.setItem('kobllux_reverse_mode', String(di_reverse));
-    localStorage.setItem('kobllux_jump_step', String(di_jump));
-    localStorage.setItem('kobllux_cycle_3697', String(di_use3697));
+    Frames78Store.setItem('kobllux_engine_step', String(di_engineStep));
+    Frames78Store.setItem('kobllux_reverse_mode', String(di_reverse));
+    Frames78Store.setItem('kobllux_jump_step', String(di_jump));
+    Frames78Store.setItem('kobllux_cycle_3697', String(di_use3697));
   }
 
   function syncEngineUI() {
@@ -2714,7 +2669,7 @@ luxara: "Luxara",
   }
 
   if (dom.input) {
-    const savedInput = localStorage.getItem('kobllux_draft_input');
+    const savedInput = Frames78Store.getItem('kobllux_draft_input');
     if (savedInput) dom.input.value = savedInput;
   }
 
@@ -3025,7 +2980,15 @@ luxara: "Luxara",
 
 
 
-  let bookRaw='';
+  let bookRaw = '', resultTitle = '';
+  function documentTitle(text) {
+    const heading = text.match(/^\s*#{1,6}\s+(.+)$/m);
+    return (heading?.[1] || Frames78Store.getItem('frames78.draftTitle') || titleFrom(text, 8)).trim().slice(0, 120);
+  }
+  function syncDocumentTitle() {
+    const heading = document.querySelector('#outputCard .native-output-heading');
+    if (heading) heading.textContent = resultTitle ? '📜 ' + resultTitle : '📜 Fractais Processados';
+  }
   function renderBook(){
     dom.output.querySelector('.textbook78K')?.remove();
     if(dom.output.dataset.renderMode!=='human'||!bookRaw)return;
@@ -3100,7 +3063,7 @@ luxara: "Luxara",
       }
       return bookRaw;
     }
-    return localStorage.getItem('kobllux_last_result');
+    return outputPlan.length ? machineExport() : Frames78Store.getItem('kobllux_last_result');
   }
   function setHumanMode(human){
     dom.output.dataset.renderMode=human?'human':'machine';
@@ -3126,29 +3089,46 @@ luxara: "Luxara",
       showToast("Aviso: Texto de entrada vazio.", true);
       return;
     }
-    localStorage.setItem('kobllux_draft_input', text);
-
-    const sentencesMatch = text.replace(/\n+/g, ' ').match(/[^.!?]+[.!?]+|[^.!?]+$/g);
-    const sentences = sentencesMatch ? sentencesMatch.map(s => s.trim()).filter(Boolean) : [];
-    if (sentences.length === 0) return;
-
-    const startArchName = dom.archSelect.value;
-    const startIdx = Math.max(0, ARCHETYPES.indexOf(startArchName));
+    const draftSaved = Frames78Store.setItem('kobllux_draft_input', text);
+    const sentences = buildParagraphs(text).map(part => part.text.trim()).filter(Boolean);
+    if (!sentences.length) return;
+    const startIdx = Math.max(0, ARCHETYPES.indexOf(dom.archSelect.value));
     const isCycleMode = dom.cycleCheck.checked;
-
-    // SEQUÊNCIA VIA MOTOR 3·6·9
-    const sequence = isCycleMode ? di_getSequence(startIdx, sentences.length) : [ARCHETYPES[startIdx]];
-
+    const sequence = isCycleMode ? di_getSequence(startIdx, sentences.length) : [];
     stopReading();
-    outputPlan = [];
-    bookRaw=text;
-    dom.output.innerHTML = '';
-    let resultTextForExport = "";
+    outputPlan = sentences.map((sentence, i) => ({
+      arch: isCycleMode ? sequence[i] : ARCHETYPES[startIdx],
+      text: sentence
+    }));
+    bookRaw = text;
+    resultTitle = documentTitle(text);
+    renderFractalPlan();
+    const resultSaved = Frames78Store.setItem('kobllux_last_result', machineExport());
+    const snapshotSaved = Frames78Store.setItem('frames78.result', JSON.stringify({
+      title: resultTitle, raw: bookRaw, plan: outputPlan
+    }));
+    if (dom.mainCard) dom.mainCard.open = false;
+    document.getElementById('outputCard').open = true;
+    showToast(draftSaved && resultSaved && snapshotSaved
+      ? 'Integração concluída · ' + outputPlan.length + ' fractal(is)'
+      : 'Integração concluída nesta página. Storage cheio ou indisponível; baixe o documento.', !(draftSaved && resultSaved && snapshotSaved));
+  }
 
-    sentences.forEach((sentence, i) => {
-      const currentArchName = isCycleMode ? sequence[i] : ARCHETYPES[startIdx];
-      outputPlan.push({arch: currentArchName, text: sentence});
+  function fractalTitle(sentence) {
+    const heading = sentence.match(/^\s*#{1,6}\s+(.+)$/);
+    return heading ? heading[1] : titleFrom(sentence, 8);
+  }
 
+  function machineExport() {
+    return '# ' + (resultTitle || 'Fractais Processados') + '\n\n' +
+      outputPlan.map(item => '## ' + fractalTitle(item.text) + '\n' +
+        (ARCH_NAMES[item.arch] || item.arch).toUpperCase() + ' — ' + item.text).join('\n\n');
+  }
+
+  function renderFractalPlan() {
+    dom.output.replaceChildren();
+    syncDocumentTitle();
+    outputPlan.forEach(({ arch: currentArchName, text: sentence }, i) => {
       const block = document.createElement('details');
       block.className = 'para-block accordion motor78k-native';
       block.open = true;
@@ -3172,6 +3152,7 @@ luxara: "Luxara",
           <span class="arch-tag" style="color: ${archColor}; border-color: color-mix(in srgb, ${archColor} 30%, rgba(255,255,255,0.1))">
             ${escapeHtml(displayArchName)} · Δ
           </span>
+          <span class="frames78-fractal-title">${escapeHtml(fractalTitle(sentence))}</span>
           <span class="indicator" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
         </summary>
         <div class="collapsible-body">
@@ -3179,20 +3160,34 @@ luxara: "Luxara",
         </div>
       `;
       dom.output.appendChild(block);
-      resultTextForExport += `${displayArchName.toUpperCase()} — ${sentence}\n\n`;
     });
-
     renderBook();
     syncReadUI();
-    localStorage.setItem('kobllux_last_result', resultTextForExport.trim());
-    const total = sentences.length;
+    const total = outputPlan.length;
     if (dom.statusBar) dom.statusBar.textContent = `Opcode 0x0B · Motor 3·6·9 · ${total} Fractal(s) Gerado(s)`;
     if (dom.hudStatus) dom.hudStatus.textContent = `Δ-${total}`;
-    
-    const outputCard=document.getElementById('outputCard');
-    if(outputCard)outputCard.open=true;
-    if(dom.mainCard)dom.mainCard.open=false;
-    showToast(`Integração concluída | Motor: +${di_engineStep} | Reverse: ${di_reverse ? 'ON' : 'OFF'} | Salto: +${di_jump} | ${di_use3697 ? 'Ciclo 3697' : 'Linear'}`);
+  }
+
+  // Restore saved plan without recalculating the cycle or playing transition SFX.
+  try {
+    const saved = JSON.parse(Frames78Store.getItem('frames78.result') || 'null');
+    if (saved && typeof saved.raw === 'string' && typeof saved.title === 'string' &&
+        Array.isArray(saved.plan) && saved.plan.length &&
+        saved.plan.every(item => item && ARCHETYPES.includes(item.arch) && typeof item.text === 'string')) {
+      bookRaw = saved.raw;
+      resultTitle = saved.title;
+      outputPlan = saved.plan;
+      renderFractalPlan();
+    }
+  } catch (_) {}
+
+  // Persist native details states independently of catalog compact mode.
+  for (const card of [dom.mainCard, document.getElementById('outputCard')]) {
+    if (!card) continue;
+    const key = 'frames78.details.' + card.id;
+    const saved = Frames78Store.getItem(key);
+    if (saved !== null) card.open = saved === 'true';
+    card.addEventListener('toggle', () => Frames78Store.setItem(key, String(card.open)));
   }
 
   function escapeHtml(str) {
@@ -3207,6 +3202,14 @@ luxara: "Luxara",
   // eventos principais
   if (dom.genBtn) dom.genBtn.addEventListener('click', generateFractals);
   if (dom.input) {
+    dom.input.addEventListener('change', () => {
+      Frames78Store.setItem('kobllux_draft_input', dom.input.value);
+    });
+    dom.input.addEventListener('input', () => {
+      // Imports and pastes are saved even before integration.
+      Frames78Store.setItem('kobllux_draft_input', dom.input.value);
+      if (!dom.input.value.trim()) Frames78Store.removeItem('frames78.draftTitle');
+    });
     dom.input.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') generateFractals();
     });
@@ -3233,11 +3236,13 @@ luxara: "Luxara",
   }
   if (dom.clearBtn) {
     dom.clearBtn.addEventListener('click', () => {
-      stopReading();outputPlan=[];bookRaw='';syncReadUI();
+      stopReading(); outputPlan=[]; bookRaw=''; resultTitle=''; syncDocumentTitle(); syncReadUI();
       if (dom.input) dom.input.value = '';
       if (dom.output) dom.output.innerHTML = '<div class="empty-state">Sistema reiniciado. Aguardando novos dados.</div>';
-      localStorage.removeItem('kobllux_last_result');
-      localStorage.removeItem('kobllux_draft_input');
+      Frames78Store.removeItem('kobllux_last_result');
+      Frames78Store.removeItem('kobllux_draft_input');
+      Frames78Store.removeItem('frames78.draftTitle');
+      Frames78Store.removeItem('frames78.result');
       if (dom.statusBar) dom.statusBar.textContent = 'Sistema em repouso · Matrix Pronta';
       if (dom.hudStatus) dom.hudStatus.textContent = '78K-ID';
       if(dom.mainCard)dom.mainCard.open=true;
@@ -3252,11 +3257,12 @@ luxara: "Luxara",
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `KOBLLUX_${dom.output.dataset.renderMode==='human'?'Livro':'Fractais'}_${new Date().toISOString().slice(0,10)}.${dom.output.dataset.renderMode==='human'?'md':'txt'}`;
+      const safeTitle = (resultTitle || '78K').replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_').trim().slice(0, 80);
+      a.download = `${safeTitle}_${dom.output.dataset.renderMode==='human'?'Livro':'Fractais'}.${dom.output.dataset.renderMode==='human'?'md':'txt'}`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
       showToast("Transferência Concluída");
     });
   }
@@ -3272,15 +3278,10 @@ luxara: "Luxara",
 </script>
 
 
-<style>
-body{overflow-y:auto}
-
-</style>
 
 
 
-</head>
-<body>
+
   <div class="bg-gradient-base"></div>
   <div id="bg-layer-fixed"></div>
 
@@ -3336,7 +3337,8 @@ body{overflow-y:auto}
         <label class="section-label"><span>FX Lab</span><span>Upload / Frame</span></label>
         <div class="fx-stage">
           <div class="fx-actions">
-            <button class="btn-mini" onclick="loadCurrentFrameToFX()">Carregar quadro atual</button>
+            <button type="button" class="btn-mini" onclick="loadActiveBgToFX()">Carregar BG ativo</button>
+            <button type="button" class="btn-mini" onclick="loadCurrentFrameToFX()">Carregar quadro atual</button>
             <label class="btn-mini" style="justify-content:center;">
               Upload imagem
               <input type="file" id="fx-upload" accept="image/*" hidden="">
@@ -3344,6 +3346,7 @@ body{overflow-y:auto}
             <button class="btn-download" onclick="downloadFX()">Download PNG</button>
           </div>
 
+          <div id="fxStatus" class="tiny-note" role="status" aria-live="polite"></div>
           <div class="fx-canvas-wrap">
             <canvas id="fxCanvas" width="1200" height="800"></canvas>
           </div>
@@ -3525,10 +3528,10 @@ body{overflow-y:auto}
 
     // Δ7: o catálogo é metadata; somente uma escolha explícita grava o armazenamento.
     function getBgList() {
-      const list=safeParse(localStorage.getItem(KEYS.images),[]);
+      const list=safeParse(Frames78Store.getItem(KEYS.images),[]);
       return Array.isArray(list)?list.filter(Boolean):[];
     }
-    function setBgList(list) { localStorage.setItem(KEYS.images, JSON.stringify(list)); }
+    function setBgList(list) { return Frames78Store.setItem(KEYS.images, JSON.stringify(list)); }
     function catalogItems() {
       const list=getBgList().slice();
       for(const f of catalogo78Frames) if(!list.some(item=>item.data===f.imagemSrc))
@@ -3540,19 +3543,20 @@ body{overflow-y:auto}
       const list=getBgList();let idx=list.findIndex(item=>item.data===url);
       if(idx<0){idx=list.length;list.push({id:'bg_'+Date.now()+'_'+Math.random().toString(16).slice(2,7),name,data:url});}
       list.forEach((item,i)=>item.active=i===idx);
-      setBgList(list);
-      localStorage.setItem(KEYS.active,String(idx));
+      const persisted = setBgList(list);
+      Frames78Store.setItem(KEYS.active,String(idx), !persisted);
       emitBgStorageChange(KEYS.active);
     }
     function setActiveBgByUrl(url,name) {upsertBg(url,name);}
     window.clearActiveBg=()=>{
-      const list=getBgList();list.forEach(item=>item.active=false);setBgList(list);
-      localStorage.setItem(KEYS.active,'');emitBgStorageChange(KEYS.active);
+      const list=getBgList();list.forEach(item=>item.active=false);
+      const persisted = setBgList(list);
+      Frames78Store.setItem(KEYS.active,'', !persisted);emitBgStorageChange(KEYS.active);
     };
 
     function getActiveBg() {
       const list = getBgList();
-      const activeIndexRaw = localStorage.getItem(KEYS.active);
+      const activeIndexRaw = Frames78Store.getItem(KEYS.active);
 
       if (activeIndexRaw !== null && activeIndexRaw !== '') {
         const idx = Number(activeIndexRaw);
@@ -3560,9 +3564,9 @@ body{overflow-y:auto}
           return {
             url: list[idx].data,
             label: list[idx].name || list[idx].id || 'background',
-            opacity: localStorage.getItem(KEYS.opacity),
-            blend: localStorage.getItem(KEYS.blend),
-            auto: localStorage.getItem(KEYS.auto)
+            opacity: Frames78Store.getItem(KEYS.opacity),
+            blend: Frames78Store.getItem(KEYS.blend),
+            auto: Frames78Store.getItem(KEYS.auto)
           };
         }
       }
@@ -3572,18 +3576,18 @@ body{overflow-y:auto}
         return {
           url: activeItem.data,
           label: activeItem.name || activeItem.id || 'background',
-          opacity: localStorage.getItem(KEYS.opacity),
-          blend: localStorage.getItem(KEYS.blend),
-          auto: localStorage.getItem(KEYS.auto)
+          opacity: Frames78Store.getItem(KEYS.opacity),
+          blend: Frames78Store.getItem(KEYS.blend),
+          auto: Frames78Store.getItem(KEYS.auto)
         };
       }
 
       return {
         url: '',
         label: 'Nenhum',
-        opacity: localStorage.getItem(KEYS.opacity),
-        blend: localStorage.getItem(KEYS.blend),
-        auto: localStorage.getItem(KEYS.auto)
+        opacity: Frames78Store.getItem(KEYS.opacity),
+        blend: Frames78Store.getItem(KEYS.blend),
+        auto: Frames78Store.getItem(KEYS.auto)
       };
     }
 
@@ -3599,7 +3603,7 @@ body{overflow-y:auto}
       }
 
       const status = el('bgStatusText');
-      if (status) status.textContent = state.label || (state.url ? 'Ativo' : 'Nenhum');
+      if (status) status.textContent = (state.label || (state.url ? 'Ativo' : 'Nenhum')) + (Frames78Store.isVolatile(KEYS.images) || Frames78Store.isVolatile(KEYS.active) ? ' · temporário (armazenamento indisponível)' : '');
 
       const opacityLabel = el('val-op');
       if (opacityLabel) {
@@ -3656,10 +3660,10 @@ body{overflow-y:auto}
 
     window.updateBgAttr = function(type, val) {
       if (type === 'opacity') {
-        localStorage.setItem(KEYS.opacity, String(val));
+        Frames78Store.setItem(KEYS.opacity, String(val));
         emitBgStorageChange(KEYS.opacity);
       } else if (type === 'blend') {
-        localStorage.setItem(KEYS.blend, String(val));
+        Frames78Store.setItem(KEYS.blend, String(val));
         emitBgStorageChange(KEYS.blend);
       }
       syncFromStorage();
@@ -3703,15 +3707,47 @@ body{overflow-y:auto}
       applyBg(currentImg, catalogo78Frames[currentIndex].tituloNormal.trim() + catalogo78Frames[currentIndex].tituloDestaque, true);
     };
 
-    window.handleUpload = function(input) {
-      if (input.files && input.files[0]) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          const url = e.target.result;
-          applyBg(url, input.files[0].name || 'upload', true);
-        };
-        reader.readAsDataURL(input.files[0]);
-      }
+    function encodeBgCanvas(canvas) {
+      // WebP conserva transparência e reduz a pressão no storage. PNG é fallback.
+      const webp = canvas.toDataURL('image/webp', 0.82);
+      return webp.startsWith('data:image/webp') ? webp : canvas.toDataURL('image/png');
+    }
+
+    function fxStatus(message) {
+      el('fxStatus').textContent = message;
+    }
+
+    async function readImageFile(file) {
+      if (!file || (file.type && !file.type.startsWith('image/'))) throw Error('Imagem inválida');
+      const url = URL.createObjectURL(file);
+      try {
+        const img = new Image();
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+          img.src = url;
+        });
+        const scale = Math.min(1, 1200 / Math.max(img.naturalWidth, img.naturalHeight));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        return encodeBgCanvas(canvas);
+      } finally { URL.revokeObjectURL(url); }
+    }
+
+    let imageUploadTicket = 0;
+    window.handleUpload = async function(input) {
+      const file = input.files?.[0];
+      input.value = '';
+      if (!file) return;
+      const ticket = ++imageUploadTicket;
+      try {
+        const url = await readImageFile(file);
+        if (ticket !== imageUploadTicket) return;
+        applyBg(url, file.name || 'upload');
+        loadFxImageFromUrl(url, file.name || 'upload');
+      } catch (_) { fxStatus('Não foi possível abrir a imagem. Tente PNG, JPEG ou WebP.'); }
     };
 
     function renderLibrary() {
@@ -3858,7 +3894,7 @@ body{overflow-y:auto}
     function resizeFXCanvasToImage(maxW = 1200) {
       if (!fxState.img || !fxState.img.naturalWidth || !fxState.img.naturalHeight) return;
       const ratio = fxState.img.naturalHeight / fxState.img.naturalWidth;
-      const w = Math.min(fxState.img.naturalWidth, maxW);
+      const w = Math.max(1, Math.round(fxState.img.naturalWidth * Math.min(1, maxW / Math.max(fxState.img.naturalWidth, fxState.img.naturalHeight))));
       const h = Math.max(1, Math.round(w * ratio));
       fxCanvas().width = w;
       fxCanvas().height = h;
@@ -3867,26 +3903,41 @@ body{overflow-y:auto}
     }
 
     function loadFxImageFromUrl(url, name = 'image') {
-      if (!url) return;
-      const ticket=fxState.loadTicket=(fxState.loadTicket||0)+1;
+      const ticket = fxState.loadTicket = (fxState.loadTicket || 0) + 1;
+      fxState.loaded = false;
+      if (!url) { renderFX(); fxStatus('Nenhum BG ativo. Escolha uma imagem.'); return; }
+      fxStatus('Carregando ' + name + '…');
       const img = new Image();
-      img.crossOrigin = 'anonymous';
+      if (/^https?:/i.test(url)) img.crossOrigin = 'anonymous';
       img.onload = () => {
-        if(ticket!==fxState.loadTicket)return;
+        if (ticket !== fxState.loadTicket) return;
         fxState.img = img;
         fxState.loaded = true;
         fxState.name = name || 'image';
-        resizeFXCanvasToImage();
-        renderFX();
+        try {
+          resizeFXCanvasToImage();
+          renderFX();
+          fxStatus('Fonte FX: ' + fxState.name);
+        } catch (_) {
+          fxState.loaded = false;
+          fxStatus('A imagem não permite edição por canvas. Importe uma cópia local.');
+        }
+      };
+      img.onerror = () => {
+        if (ticket !== fxState.loadTicket) return;
+        fxState.loaded = false;
+        fxStatus('Imagem indisponível ou bloqueada por CORS. Importe uma cópia local.');
       };
       img.src = url;
     }
 
-    function loadFxImageFromFile(file) {
-      if (!file || !file.type.startsWith('image/')) return;
-      const reader = new FileReader();
-      reader.onload = e => loadFxImageFromUrl(e.target.result, file.name || 'upload');
-      reader.readAsDataURL(file);
+    async function loadFxImageFromFile(file) {
+      if (!file) return;
+      const ticket = ++imageUploadTicket;
+      try {
+        const url = await readImageFile(file);
+        if (ticket === imageUploadTicket) loadFxImageFromUrl(url, file.name || 'upload');
+      } catch (_) { fxStatus('Não foi possível abrir a imagem.'); }
     }
 
     function renderFX() {
@@ -4018,9 +4069,14 @@ body{overflow-y:auto}
     }
 
     function applyFXToBackground() {
-      if (!fxState.loaded) return;
-      const url = fxCanvas().toDataURL('image/png');
-      applyBg(url, `fx-${fxState.mode}`, true);
+      if (!fxState.loaded) { fxStatus('Carregue uma imagem antes de aplicar FX.'); return; }
+      try {
+        const url = encodeBgCanvas(fxCanvas());
+        applyBg(url, fxState.name + ' · FX ' + fxState.mode);
+        fxStatus(Frames78Store.isVolatile(KEYS.images) || Frames78Store.isVolatile(KEYS.active)
+          ? 'FX aplicado nesta página. Sem espaço para salvar; baixe o PNG para guardar.'
+          : 'FX aplicado e salvo no Background.');
+      } catch (_) { fxStatus('Não foi possível aplicar o FX. Importe uma imagem local.'); }
     }
 
     function bindFXControls() {
@@ -4032,10 +4088,21 @@ body{overflow-y:auto}
       });
 
       const upload = el('fx-upload');
-      upload.addEventListener('change', e => loadFxImageFromFile(e.target.files[0]));
+      upload.addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        e.target.value = '';
+        loadFxImageFromFile(file);
+      });
     }
 
+    window.loadActiveBgToFX = function() {
+      ++imageUploadTicket;
+      const active = getActiveBg();
+      loadFxImageFromUrl(active.url, active.label);
+    };
+
     window.loadCurrentFrameToFX = function() {
+      ++imageUploadTicket;
       const img = catalogo78Frames[currentIndex];
       loadFxImageFromUrl(img.imagemSrc, img.tituloNormal.trim() + img.tituloDestaque);
     };
@@ -4199,10 +4266,7 @@ body{overflow-y:auto}
 </script>
 
 <!-- 78Frames D7 · Patch mínimo: inserir antes de </body> -->
-<style id="frames-compact-minimal-d7">
-  /* Somente no modo compacto. O restante do CSS original permanece intacto. */
-  body.di-compact #app-root > .hero { min-height: 0; }
-</style>
+
 <script id="frames-header-minimal-d7">
 (() => {
   const header = document.querySelector('.wrap > .topbar');
@@ -4222,7 +4286,12 @@ body{overflow-y:auto}
   nav.append(gear);
 
   // A folha original já possui todas as regras principais de di-compact.
-  const toggle = () => document.body.classList.toggle('di-compact');
+  const compactKey = 'frames78.catalogCompact';
+  document.body.classList.toggle('di-compact', Frames78Store.getItem(compactKey) === 'true');
+  const toggle = () => {
+    const compact = document.body.classList.toggle('di-compact');
+    Frames78Store.setItem(compactKey, String(compact));
+  };
 
   header.addEventListener('click', event => {
     if (event.target.closest('button, a, input, select, textarea, label, summary')) return;
@@ -4240,69 +4309,69 @@ body{overflow-y:auto}
 <!-- /78Frames D7 · Patch mínimo -->
 
 <!-- 78Frames D7 · Light Text Fix · CSS only -->
-<style id="frames-light-text-fix-d7">
-/* Catálogo e editor claros: tokens locais, sem afetar o HUD escuro. */
-body .wrap, body #drawerPanel {
-  --ink: #141824;
-  --text: #1f2430;
-  --text-main: #1f2430;
-  --text-muted: #526078;
-  --text-soft: #46536a;
-  color: var(--text);
-}
-body .wrap .hero-content .btn-action,
-body .wrap .hero-content .btn-action:hover,
-body .wrap .hero-content .btn-action:focus-visible {
-  background: #141824;
-  color: #fff;
-  -webkit-text-fill-color: #fff;
-}
-body .wrap .nav-btn, body .wrap .badge,
-body #drawerPanel button, body #drawerPanel select {
-  color: #1f2430;
-}
-body #drawerPanel select { background-color: #fff; }
-</style>
+
 <!-- /78Frames D7 · Light Text Fix -->
-<style id="frames-r3-import">
-#mainHeroCard .frames-import-row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
-#mainHeroCard .frames-import-btn{font:inherit;font-size:12px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:999px;padding:7px 12px;cursor:pointer}
-#frames-import-status{font-size:11px;overflow-wrap:anywhere}
-</style>
+
 <script id="frames-r3-import-js">
-(()=>{const b=document.getElementById('frames-import-btn'),f=document.getElementById('frames-import-file'),t=document.getElementById('inputText'),status=document.getElementById('frames-import-status');
-if(!b||!f||!t||b.dataset.bound)return;b.dataset.bound='1';b.addEventListener('click',()=>f.click());
-f.addEventListener('change',async()=>{const file=f.files[0];f.value='';if(!file)return;if(!/\.(txt|md|markdown)$/i.test(file.name)){status.textContent='Use TXT ou Markdown.';return;}try{const value=await file.text();if(t.value.trim()&&!confirm('Substituir o texto atual pelo documento?'))return;t.value=value;t.dispatchEvent(new Event('input',{bubbles:true}));status.textContent=file.name;}catch(e){status.textContent='Não foi possível ler o documento.';}});
+(() => {
+  const button = document.getElementById('frames-import-btn');
+  const fileInput = document.getElementById('frames-import-file');
+  const text = document.getElementById('inputText');
+  const status = document.getElementById('frames-import-status');
+  const hero = document.getElementById('mainHeroCard');
+  if (!button || !fileInput || !text || button.dataset.bound) return;
+  button.dataset.bound = '1';
+  button.addEventListener('click', () => fileInput.click());
+
+  function readText(file) {
+    if (typeof file.text === 'function') return file.text();
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = reject;
+      reader.readAsText(file);
+    });
+  }
+
+  let importTicket = 0;
+  fileInput.addEventListener('change', async () => {
+    const files = Array.from(fileInput.files || []);
+    fileInput.value = '';
+    if (!files.length) return;
+    const ticket = ++importTicket;
+    const valid = files.filter(f => /\.(txt|md|markdown)$/i.test(f.name));
+    if (!valid.length) { status.textContent = 'Use TXT ou Markdown.'; return; }
+    const imported = [], failed = [];
+    for (const file of valid) {
+      try {
+        const value = (await readText(file)).replace(/^\uFEFF/, '');
+        if (!value.trim()) { failed.push(file.name); continue; }
+        imported.push({ name: file.name, value });
+      } catch (_) { failed.push(file.name); }
+    }
+    if (ticket !== importTicket) return;
+    if (!imported.length) { status.textContent = 'Nenhum documento legível.'; return; }
+    const previous = text.value.trim();
+    const append = previous && confirm('Adicionar os documentos ao texto atual? OK = adicionar; Cancelar = não importar.');
+    if (previous && !append) return;
+    const joined = imported.map(item => {
+      if (imported.length === 1 && !previous) return item.value;
+      return '# ' + item.name.replace(/\.[^.]+$/, '').replace(/[\r\n]/g, ' ') + '\n\n' + item.value;
+    }).join('\n\n');
+    if (!previous) Frames78Store.setItem('frames78.draftTitle', imported[0].name.replace(/\.[^.]+$/, ''));
+    text.value = previous ? previous + '\n\n' + joined : joined;
+    text.dispatchEvent(new Event('input', { bubbles: true }));
+    hero.open = true;
+    status.textContent = imported.length + ' documento(s) importado(s) · ' + imported.map(x => x.name).join(', ')
+      + (failed.length || valid.length !== files.length ? ' · alguns arquivos ignorados' : '');
+  });
 })();
 </script>
-<style id="frames-r4-dots">
-#mainHeroCard .frames-dot-group{display:inline-flex;gap:8px;align-items:center}
-#mainHeroCard .frames-control-dot{appearance:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--kob-voice-primary);background:transparent;display:inline-grid;place-items:center;cursor:pointer;padding:0}
-#mainHeroCard .frames-control-dot::after{content:"";width:12px;height:12px;border-radius:50%;background:#87919d}
-#mainHeroCard #frames-sfx-dot[aria-pressed="true"]::after{background:var(--kob-voice-primary);box-shadow:0 0 9px var(--kob-voice-primary)}
-#mainHeroCard #frames-theme-dot::after{background:#fff;box-shadow:0 0 0 1px #87919d}
-#mainHeroCard #frames-theme-dot[aria-pressed="true"]::after{background:#20283b}
-body[data-frames-theme="dark"]{--bg-page:#161b26;background-color:#161b26;color-scheme:dark}
-body[data-frames-theme="dark"] .bg-gradient-base{background:linear-gradient(180deg,#202634,#161b26)}
-body[data-frames-theme="dark"] .wrap,body[data-frames-theme="dark"] #drawerPanel{--bg-panel:#202634;--bg-panel-soft:rgba(32,38,52,.85);--ink:#eaf0fa;--text:#eaf0fa;--text-main:#eaf0fa;--text-soft:#b9c5d8;--text-muted:#aebbd0;--line:rgba(220,230,255,.18);color:var(--text)}
-body[data-frames-theme="dark"] #drawerPanel{background:#202634}
-body[data-frames-theme="dark"] #drawerPanel .panel-section,body[data-frames-theme="dark"] #drawerPanel button,body[data-frames-theme="dark"] #drawerPanel select,body[data-frames-theme="dark"] .wrap .badge,body[data-frames-theme="dark"] .wrap .nav-btn,body[data-frames-theme="dark"] .wrap .footer-quote{background:#293244;color:#eaf0fa}
-body[data-frames-theme="dark"] .wrap .hero-content .btn-action{background:#eaf0fa;color:#141824;-webkit-text-fill-color:#141824}
-</style>
+
 <script id="frames-r4-theme">
 (()=>{const b=document.getElementById('frames-theme-dot');if(!b||b.dataset.bound)return;b.dataset.bound='1';let dark=false;try{dark=localStorage.getItem('frames.d7.theme')==='dark';}catch(e){}function apply(){document.body.dataset.framesTheme=dark?'dark':'light';b.setAttribute('aria-pressed',String(dark));b.title=dark?'Tema escuro':'Tema claro';b.setAttribute('aria-label',b.title+' — alternar');}b.addEventListener('click',()=>{dark=!dark;apply();try{localStorage.setItem('frames.d7.theme',dark?'dark':'light');}catch(e){}});apply();})();
 </script>
-<style id="frames-r5-summary">
-#mainHeroCard > summary{flex-wrap:wrap;gap:8px}
-#mainHeroCard > summary .native-motor-title{flex:1 1 160px}
-#mainHeroCard > summary .frames-dot-group{flex:none;gap:5px;margin-inline-start:auto}
-#mainHeroCard > summary .frames-control-dot{color:var(--kob-voice-primary);width:30px;height:30px}
-#mainHeroCard > summary .frames-control-dot::after{display:none}
-#mainHeroCard > summary #frames-sfx-dot[aria-pressed="false"]{color:#87919d;opacity:.7}
-#mainHeroCard > summary #frames-sfx-dot[aria-pressed="true"]{box-shadow:0 0 8px color-mix(in srgb,var(--kob-voice-primary) 45%,transparent)}
-#mainHeroCard > summary #frames-theme-dot{color:inherit}
-#mainHeroCard > summary #frames-theme-dot[aria-pressed="true"]{background:rgba(127,127,127,.18)}
-</style>
+
 <script id="frames-r5-controls">
 (()=>{
  const hero=document.getElementById('mainHeroCard'),file=document.getElementById('frames-import-file');
@@ -4330,4 +4399,5 @@ body[data-frames-theme="dark"] .wrap .hero-content .btn-action{background:#eaf0f
  else if(host===window)host.KOBLoadTone?.().then(()=>{if(host.Tone?.getContext?.().state==='running')attempt();}).catch(()=>{});
 })();
 </script>
+
 </body></html>
