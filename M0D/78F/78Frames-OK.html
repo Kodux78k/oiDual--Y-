@@ -10,6 +10,50 @@
 <link rel="manifest" href="https://kodux78k.github.io/oiDual--Y-/M0D/78F/manifest.json">
 
   <link rel="stylesheet" href="https://kodux78k.github.io/oiDual--Y-/M0D/78F/css/main-ovr.css">
+<!-- 78Frames D7 · Light Text Fix · CSS only -->
+<style id="frames-light-text-fix-d7">
+/* Catálogo e editor claros: tokens locais, sem afetar o HUD escuro. */
+body .wrap, body #drawerPanel {
+  --ink: #141824;
+  --text: #1f2430;
+  --text-main: #1f2430;
+  --text-muted: #526078;
+  --text-soft: #46536a;
+  color: var(--text);
+}
+body .wrap .hero-content .btn-action,
+body .wrap .hero-content .btn-action:hover,
+body .wrap .hero-content .btn-action:focus-visible {
+  background: #141824;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+}
+body .wrap .nav-btn, body .wrap .badge,
+body #drawerPanel button, body #drawerPanel select {
+  color: #1f2430;
+}
+body #drawerPanel select { background-color: #fff; }
+/* Motor transparente sobre fundo claro; saída escura e HUD preservados. */
+/*
+body #mainHeroCard {
+  --text-main: #1f2430;
+  --text-muted: #526078;
+  color: #1f2430;
+}
+body #mainHeroCard .native-motor-heading {
+  background-image: linear-gradient(to right, #141824, #526078);
+}
+body #mainHeroCard .native-motor-subtitle,
+body #mainHeroCard .arch-tag { color: #46536a; }
+body #mainHeroCard textarea, body #mainHeroCard select {
+  color: #1f2430;
+  background-color: rgba(255,255,255,.85);
+}
+body #mainHeroCard textarea::placeholder { color: #526078; opacity: 1; }
+body #mainHeroCard .engine-btn, body #frames-sfx-dot { color: #1f2430; }
+*/
+</style>
+<!-- /78Frames D7 · Light Text Fix -->
   <style>
     :root {
       --kob-voice-primary: #ff4fa3;
