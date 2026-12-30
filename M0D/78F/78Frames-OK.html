@@ -1,7 +1,7 @@
 <html lang="pt-BR"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Infodose · 78Frames R11 · Nébula Night</title>
+  <title>Infodose · 78Frames R12 · Nébula Hold</title>
   <meta name="color-scheme" content="light">
   
   <link rel="apple-touch-icon" href="https://kodux78k.github.io/oiDual--Y-/M0D/78F/icon-192.png">
@@ -2188,7 +2188,16 @@ body[data-frames-theme="dark"] #drawerPanel{background:#172238}
 body[data-frames-theme="dark"] #drawerPanel .panel-section,body[data-frames-theme="dark"] #drawerPanel button,body[data-frames-theme="dark"] #drawerPanel select,body[data-frames-theme="dark"] .wrap .badge,body[data-frames-theme="dark"] .wrap .nav-btn,body[data-frames-theme="dark"] .wrap .footer-quote{background:#23324a;color:#eaf0fa}
 body[data-frames-theme="dark"] .wrap .hero-content .btn-action{background:#eaf0fa;color:#141824;-webkit-text-fill-color:#141824}
 body[data-frames-theme="dark"] .fusion-card{background:rgba(14,17,21,.72)}
-#mainHeroCard #frames-theme-dot{border-color:var(--frames-sky-accent);touch-action:manipulation}
+#mainHeroCard #frames-theme-dot{border-color:var(--frames-sky-accent)}
+/* Safari / iOS: inhibit selection and callout strictly inside the two dots. */
+#mainHeroCard :is(#frames-theme-dot,#frames-sfx-dot),
+#mainHeroCard :is(#frames-theme-dot,#frames-sfx-dot) *{
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  -webkit-user-drag:none;-webkit-tap-highlight-color:transparent;
+}
+#mainHeroCard :is(#frames-theme-dot,#frames-sfx-dot){touch-action:manipulation}
+#mainHeroCard :is(#frames-theme-dot,#frames-sfx-dot) svg{pointer-events:none}
+#mainHeroCard :is(#frames-theme-dot,#frames-sfx-dot)[data-holding="true"]{transform:scale(.92);box-shadow:0 0 10px color-mix(in srgb,var(--kob-voice-primary) 40%,transparent)}
 
 /* ===== 14 · Summary ===== */
 #mainHeroCard > summary{flex-wrap:wrap;gap:8px}
@@ -2197,7 +2206,9 @@ body[data-frames-theme="dark"] .fusion-card{background:rgba(14,17,21,.72)}
 #mainHeroCard > summary .frames-control-dot{color:var(--kob-voice-primary);width:30px;height:30px}
 #mainHeroCard > summary .frames-control-dot::after{display:none}
 #mainHeroCard > summary #frames-sfx-dot[aria-pressed="false"]{color:#87919d;opacity:.7}
-#mainHeroCard > summary #frames-sfx-dot[aria-pressed="true"]{box-shadow:0 0 8px color-mix(in srgb,var(--kob-voice-primary) 45%,transparent)}
+#mainHeroCard > summary #frames-sfx-dot[data-sfx-active="true"]{box-shadow:0 0 8px color-mix(in srgb,var(--kob-voice-primary) 45%,transparent)}
+#mainHeroCard > summary #frames-sfx-dot[data-sfx-active="false"]{color:#87919d;opacity:.75;box-shadow:none}
+#mainHeroCard > summary #frames-sfx-dot[data-sfx-global="false"]{border-style:dashed}
 #mainHeroCard > summary #frames-theme-dot{color:inherit}
 #mainHeroCard > summary #frames-theme-dot[aria-pressed="true"]{background:rgba(127,127,127,.18)}
 
@@ -4174,8 +4185,16 @@ luxara: "Luxara",
 (()=>{if(window.FramesD7SFX)return;
   const getHost=()=>{try{if(parent!==window&&parent.location.origin===location.origin&&frameElement?.matches('.session-window iframe.win-frame')&&parent.KOB_ARCH_BRIDGE&&parent.DualSFX)return parent;}catch(_){}return null;};
   const stateHost=()=>{try{if(parent!==window&&parent.location.origin===location.origin&&location.origin!=='null'&&typeof parent.DualSFX?.get==='function'&&typeof parent.DualSFX?.set==='function')return parent;}catch(_){}return null;};
-  let enabled=true,last=null,load=null;
-  try{enabled=localStorage.getItem('di_sfxEnabled')!=='false';}catch(_){}
+  const localKey='frames.d7.sfx';
+  let enabled=true,localEnabled=true,last=null,load=null;
+  try{enabled=localStorage.getItem('di_sfxEnabled')!=='false';localEnabled=localStorage.getItem(localKey)!=='false';}catch(_){}
+  const isEnabled=()=>localEnabled&&(window.DualSFX?.get()??enabled)!==false;
+  function setLocal(v,persist=true){
+    const next=!!v,changed=localEnabled!==next;localEnabled=next;
+    if(persist)try{localStorage.setItem(localKey,String(localEnabled));}catch(_){}
+    refresh();
+    if(changed)window.dispatchEvent(new CustomEvent('frames:sfx-change',{detail:{enabled:isEnabled(),localEnabled}}));
+  }
   window.KOBSonoro=window.KOBSonoro||{};
   function applySFX(v,persist=false){
     const next=!!v, changed=enabled!==next;enabled=next;
@@ -4189,24 +4208,30 @@ luxara: "Luxara",
     else applySFX(v,options.persist!==false);
   },toggle(){this.set(!this.get(),{silent:true});}};
   window.KOBLoadTone=window.KOBLoadTone||function(){if(window.Tone)return Promise.resolve(true);if(load)return load;load=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js';script.onload=()=>resolve(true);script.onerror=()=>{load=null;reject(Error('Tone.js indisponível'));};document.head.append(script);});return load;};
-  function refresh(){const btn=document.getElementById('frames-sfx-dot');if(!btn)return;const on=window.DualSFX.get();document.documentElement.dataset.sfx=on?'on':'off';btn.dataset.sfxActive=String(on);btn.setAttribute('aria-label',on?'SFX ligado':'SFX desligado');btn.title=on?'SFX ligado':'SFX desligado';btn.setAttribute('aria-pressed',String(on));}
+  function refresh(){
+    const btn=document.getElementById('frames-sfx-dot');if(!btn)return;
+    const global=window.DualSFX.get(),on=isEnabled(),root=document.documentElement;
+    root.dataset.sfx=global?'on':'off';root.dataset.framesSfx=on?'on':'off';
+    btn.dataset.sfxActive=String(on);btn.dataset.sfxGlobal=String(global);btn.dataset.sfxLocal=String(localEnabled);
+    btn.title='SFX local '+(localEnabled?'ON':'OFF')+' · global '+(global?'ON':'OFF')+' — toque: local; segure: global';
+    btn.setAttribute('aria-label',btn.title);btn.setAttribute('aria-pressed',String(localEnabled));
+  }
   function change(id){if(!id)return;const key=String(id).toUpperCase(),host=getHost();
     if(last===key)return;last=key;
     if(host){const a=host.KOBLLUX?.getArchetypes?.().find(a=>a.id.toUpperCase()===key);
       if(a&&host.KOBArchRuntime?.currentArch()!==key){host.KOB_ARCH_BRIDGE.apply(a);return;}
-      if(host.DualSFX.get())host.KOBTransition?.play(key).catch(()=>{});return;}
-    if(window.DualSFX.get())window.KOBTransition?.play(key).catch(()=>{});
+      if(isEnabled()&&host.DualSFX.get())host.KOBTransition?.play(key).catch(()=>{});return;}
+    if(isEnabled())window.KOBTransition?.play(key).catch(()=>{});
   }
-  window.FramesD7SFX={change,refresh,getHost};
-  const btn=document.getElementById('frames-sfx-dot');
-  btn?.addEventListener('click',e=>{e.stopPropagation();window.DualSFX.set(!window.DualSFX.get(),{silent:true});});
+  window.FramesD7SFX={change,refresh,getHost,isEnabled,getLocal:()=>localEnabled,setLocal};
   function sync(){
     const a=stateHost()?.DualSFX;
     if(a)applySFX(a.get());
     else try{applySFX(localStorage.getItem('di_sfxEnabled')!=='false');}catch(_){refresh();}
   }
-  window.addEventListener('storage',e=>{if(e.key==='di_sfxEnabled'||e.key===null)sync();});
-  window.addEventListener('focus',sync);window.addEventListener('pageshow',sync);
+  function syncLocal(){try{setLocal(localStorage.getItem(localKey)!=='false',false);}catch(_){}}
+  window.addEventListener('storage',e=>{if(e.key==='di_sfxEnabled'||e.key===null)sync();if(e.key===localKey||e.key===null)syncLocal();});
+  window.addEventListener('focus',sync);window.addEventListener('pageshow',()=>{sync();syncLocal();});
   const h=stateHost();
   if(h){const ctrl=new AbortController();h.addEventListener('dual:sfx-change',sync,{signal:ctrl.signal});window.addEventListener('pagehide',e=>{if(!e.persisted)ctrl.abort();});}
   sync();
@@ -4252,7 +4277,7 @@ luxara: "Luxara",
     try { await Tone.start(); } catch(_){}
     if(graph)return graph;
     try {
-      const output=new Tone.Gain(window.DualSFX?.get()?1:0).toDestination();
+      const output=new Tone.Gain(window.FramesD7SFX?.isEnabled()?1:0).toDestination();
       const lim = new Tone.Limiter(-2).connect(output);
       const rev = new Tone.Reverb({ decay:2.8, wet:.45 }).connect(lim);
       const delay = new Tone.FeedbackDelay('8n', .25).connect(rev);
@@ -4268,11 +4293,11 @@ luxara: "Luxara",
   }
 
   async function play(arch){
-    if(!window.DualSFX?.get())return; const a = String(arch || 'KOBLLUX').toUpperCase();
+    if(!window.FramesD7SFX?.isEnabled())return; const a = String(arch || 'KOBLLUX').toUpperCase();
     const sig = SIG[a] || SIG.KOBLLUX;
     const started=epoch, ticket=++request;
     const g = await ensureGraph();
-    if (!g || started!==epoch || ticket!==request || !window.DualSFX?.get()) return;
+    if (!g || started!==epoch || ticket!==request || !window.FramesD7SFX?.isEnabled()) return;
 
     try { g.poly.set({ oscillator: { type: sig.wave } }); } catch(_){}
     try { g.poly.releaseAll(Tone.now()); } catch(_){}
@@ -4304,17 +4329,20 @@ luxara: "Luxara",
     setTimeout(boot, 200);
   })();
 
-  window.addEventListener("dual:sfx-change",e=>{
+  function syncOutput(){
     epoch++;
-    if(graph){graph.output.gain.value=e.detail.enabled?1:0;if(!e.detail.enabled){try{graph.poly.releaseAll();}catch(_){}}}
-  });
+    const on=window.FramesD7SFX?.isEnabled();
+    if(graph){graph.output.gain.value=on?1:0;if(!on){try{graph.poly.releaseAll();}catch(_){}}}
+  }
+  window.addEventListener("dual:sfx-change",syncOutput);
+  window.addEventListener("frames:sfx-change",syncOutput);
   window.KOBTransition = {
     play, signatures: SIG,
     preview(arch){ play(arch); }
   };
 })();
 
-(()=>{let last=document.body.dataset.arch;window.addEventListener('kob:arch',e=>{const a=e.detail?.arch;if(a&&a!==last){last=a;if(navigator.userActivation?.hasBeenActive&&window.DualSFX?.get())window.KOBTransition?.play(a).catch(()=>{});}});})();
+(()=>{let last=document.body.dataset.arch;window.addEventListener('kob:arch',e=>{const a=e.detail?.arch;if(a&&a!==last){last=a;if(navigator.userActivation?.hasBeenActive&&window.FramesD7SFX?.isEnabled())window.KOBTransition?.play(a).catch(()=>{});}});})();
 
 
 
@@ -4475,24 +4503,59 @@ luxara: "Luxara",
     return true;
   }
   W.DualTheme={modes,get,set,toggle:()=>set(modes[(modes.indexOf(get())+1)%modes.length])};
-  // One existing dot: short tap = local finish, deliberate hold = global sky.
-  let hold=null, pointer=null, held=false;
-  function cancelHold(){if(hold!==null){clearTimeout(hold);hold=null;}pointer=null;}
-  b.addEventListener('pointerdown',e=>{
-    if(e.button!==0||!e.isPrimary)return;
-    cancelHold();held=false;pointer={id:e.pointerId,x:e.clientX,y:e.clientY};
-    hold=setTimeout(()=>{hold=null;held=true;W.DualTheme.toggle();},650);
-  });
-  b.addEventListener('pointermove',e=>{if(pointer?.id===e.pointerId&&Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>12)cancelHold();});
-  for(const type of ['pointerup','pointercancel','pointerleave'])b.addEventListener(type,cancelHold);
-  b.addEventListener('contextmenu',e=>e.preventDefault());
-  b.addEventListener('click',e=>{
-    e.stopPropagation();
-    if(held&&e.detail!==0){held=false;return;}
-    held=false;
-    if(e.shiftKey){W.DualTheme.toggle();return;}
-    setLocal(local==='dark'?'light':'dark');
-  });
+  // Pointer hold: short action on release, global action at 650 ms. Suppress the synthesized click.
+  function bindHold(btn,shortAction,longAction){
+    if(!btn)return;
+    let active=null,timer=null,suppressUntil=0;
+    const stopTimer=()=>{if(timer!==null){clearTimeout(timer);timer=null;}};
+    function finish(){
+      stopTimer();const prev=active;active=null;delete btn.dataset.holding;
+      if(prev){try{if(btn.hasPointerCapture?.(prev.id))btn.releasePointerCapture(prev.id);}catch(_){}}
+      return prev;
+    }
+    function cancel(e){
+      if(!active||e&&e.pointerId!==active.id)return;
+      suppressUntil=performance.now()+900;finish();
+    }
+    btn.addEventListener('pointerdown',e=>{
+      if(e.button!==0||e.isPrimary===false)return;
+      e.preventDefault();e.stopPropagation();
+      finish();suppressUntil=performance.now()+900;
+      active={id:e.pointerId,x:e.clientX,y:e.clientY,held:false,shift:e.shiftKey};
+      btn.dataset.holding='true';
+      try{btn.setPointerCapture?.(e.pointerId);}catch(_){}
+      if(e.pointerType==='mouse')try{btn.focus({preventScroll:true});}catch(_){}
+      timer=setTimeout(()=>{
+        timer=null;if(!active)return;
+        active.held=true;longAction();
+      },650);
+    },{passive:false});
+    btn.addEventListener('pointermove',e=>{
+      if(active?.id===e.pointerId&&Math.hypot(e.clientX-active.x,e.clientY-active.y)>12)cancel(e);
+    });
+    btn.addEventListener('pointerup',e=>{
+      if(active?.id!==e.pointerId)return;
+      e.preventDefault();e.stopPropagation();
+      suppressUntil=performance.now()+900;
+      const prev=finish();
+      if(!prev.held&&Math.hypot(e.clientX-prev.x,e.clientY-prev.y)<=12){if(prev.shift)longAction();else shortAction();}
+    },{passive:false});
+    for(const type of ['pointercancel','lostpointercapture','pointerleave'])btn.addEventListener(type,e=>{
+      if(type!=='pointerleave'||!btn.hasPointerCapture?.(e.pointerId))cancel(e);
+    });
+    for(const type of ['contextmenu','dragstart','selectstart'])btn.addEventListener(type,e=>{e.preventDefault();e.stopPropagation();});
+    btn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')suppressUntil=0;});
+    btn.addEventListener('click',e=>{
+      e.preventDefault();e.stopPropagation();
+      if(active||performance.now()<suppressUntil)return;
+      if(e.shiftKey)longAction();else shortAction();
+    });
+    W.addEventListener('pagehide',()=>cancel());
+    W.addEventListener('blur',()=>cancel());
+  }
+  bindHold(b,()=>setLocal(local==='dark'?'light':'dark'),()=>W.DualTheme.toggle());
+  const fx=W.FramesD7SFX;
+  if(fx)bindHold(document.getElementById('frames-sfx-dot'),()=>fx.setLocal(!fx.getLocal()),()=>W.DualSFX.set(!W.DualSFX.get(),{silent:true}));
   W.addEventListener('storage',e=>{
     if(keys.includes(e.key)&&e.newValue!==null)apply(read(e.key));
     else if(e.key===localKey){try{setLocal(validLocal(localStorage.getItem(localKey))||'light',false);}catch(_){}}
@@ -4500,7 +4563,6 @@ luxara: "Luxara",
   W.addEventListener('message',e=>{if(parent!==W&&e.source===parent&&e.origin===parentOrigin()&&e.data?.type==='KOB_THEME_CHANGE')apply(e.data.theme??e.data.mode);});
   const h=host();
   if(h){const ctrl=new AbortController();h.addEventListener('dual:theme-change',e=>apply(owner()?.get()??e.detail?.theme??e.detail?.mode),{signal:ctrl.signal});W.addEventListener('pagehide',e=>{if(!e.persisted)ctrl.abort();});}
-  W.addEventListener('pagehide',cancelHold);
   W.addEventListener('pageshow',()=>{try{local=validLocal(localStorage.getItem(localKey))||local;}catch(_){}apply(owner()?.get()??read(keys[0])??read(keys[1])??get());});
   const inherited=normalize(owner()?.get()??h?.document.documentElement.dataset.theme);
   apply(inherited||read(keys[0])||read(keys[1])||read('theme')||'day',!inherited);
@@ -4516,7 +4578,7 @@ luxara: "Luxara",
  let name='';try{name=(localStorage.getItem('di_userName')||'').trim().toUpperCase();}catch(_){}
  if(!name)return;
  const host=window.FramesD7SFX?.getHost?.()||window;
- const engine=host.KOBTransition, enabled=()=>host.DualSFX?.get();
+ const engine=host.KOBTransition, enabled=()=>window.FramesD7SFX?.isEnabled()&&host.DualSFX?.get();
  if(!engine||!enabled())return;
  // Preserve existing signatures; derive one for a username not in the bank.
  if(engine.signatures&&!Object.prototype.hasOwnProperty.call(engine.signatures,name)){
