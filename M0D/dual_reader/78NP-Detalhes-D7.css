@@ -1,0 +1,69 @@
+#npMainHeader #npThemeDot {
+  display: grid;
+  place-items: center;
+  position: relative;
+  inline-size: 30px;
+  block-size: 30px;
+  min-inline-size: 30px;
+  min-block-size: 30px;
+  padding: 0;
+  border-radius: 50%;
+  flex: none;
+  margin-inline: 3px;
+}
+#npMainHeader #npThemeDot svg { width: 14px; height: 14px; }
+#npMainHeader #npThemeDot[data-dot-mode="night"] {
+  color: #a5b4fc !important;
+  background: radial-gradient(circle at 30% 30%, rgba(99,102,241,.24), rgba(15,23,42,.55)) !important;
+  border-color: rgba(165,180,252,.34) !important;
+}
+#npMainHeader #npThemeDot[data-dot-mode="day"] {
+  color: #f59e0b !important;
+  background: radial-gradient(circle at 30% 30%, rgba(253,224,71,.38), rgba(255,255,255,.85)) !important;
+  border-color: rgba(245,158,11,.42) !important;
+}
+#npMainHeader #npThemeDot[data-dot-mode="sunset"] {
+  color: #fb7185 !important;
+  background: radial-gradient(circle at 30% 30%, rgba(251,146,60,.34), rgba(76,29,149,.55)) !important;
+  border-color: rgba(251,113,133,.44) !important;
+}
+#npMainHeader #npThemeDot::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--kob-voice-primary, var(--ns-accent)) 28%, transparent);
+  pointer-events: none;
+}
+#npMainHeader #npThemeDot::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--kob-voice-primary, var(--ns-accent));
+  pointer-events: none;
+}
+
+/* Δ7 · últimos detalhes. Inversão da cápsula sem mover a gaveta, nem alterar motor. */
+#libCard,#libCard.is-collapsed{--lib-handle-w:40px!important}
+@media(max-width:560px){#libCard,#libCard.is-collapsed{--lib-handle-w:38px!important}}
+#libCard .lib-drawer-handle,#libCard.is-open .lib-drawer-handle{border-radius:19px 0 0 19px!important}
+#npMainHeader{gap:8px}
+#npMainHeader #npThemeDot{margin-inline:0;flex:none}
+#npMainHeader .brand{min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+@media(max-width:350px){#npMainHeader{gap:6px;padding-inline:10px}#npMainHeader #listenBtn{padding:8px 12px;font-size:13px}}
+/* botão sem moldura visual; área de toque permanece separada do desenho. */
+html[data-theme] #playerDock #npPlayerFold{
+ width:24px!important;min-width:24px!important;max-width:24px!important;
+ height:28px!important;min-height:28px!important;padding:0!important;margin:0!important;
+ display:inline-grid!important;place-items:center;background:transparent!important;border:0!important;box-shadow:none!important;
+ border-radius:50%!important;position:relative;font-size:0!important;line-height:0!important;
+}
+#npPlayerFold::before{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.6;transition:transform .14s ease;pointer-events:none}
+#npPlayerFold[aria-expanded=false]::before{transform:rotate(225deg)}
+#npPlayerFold:focus-visible::before,#npPlayerFold:active::before{opacity:1}
+#nebulaSarauTrack .ns-monada-block[data-ns-speaking=true]{outline:1px solid var(--ns-accent,#81d8d0);outline-offset:-1px}
+#nebulaSarauTrack .ns-monada-block{cursor:pointer}

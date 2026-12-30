@@ -1,0 +1,152 @@
+--- original/78NP.html
++++ updated/78NP.html
+@@ -10878,7 +10878,8 @@
+ </head>
+ <body>
+ <dialog id="nebulaSliceDialog" data-read-density="clean" aria-labelledby="nsTitle">
+-  <header class="ns-head">
++  <div class="fNav-wrap" data-np-header-group>
++  <header class="ns-head" id="npSliceHeader">
+     <div>
+       <span class="ns-count" id="nsCount">NÉBULA · SLICE</span>
+       <h2 id="nsTitle">Leitura em tela cheia</h2>
+@@ -10890,6 +10891,10 @@
+     <button type="button" id="nsThemeDot" title="Alternar tema" aria-label="Alternar tema"></button>
+     <button type="button" id="nsClose" title="Fechar leitura em tela cheia" aria-label="Fechar leitura em tela cheia" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+   </header>
++    <button type="button" id="fNav" data-np-header-grip data-tts-ignore
++      aria-controls="npSliceHeader" aria-expanded="true"
++      aria-label="Recolher cabeçalho da leitura" title="Toque ou arraste para recolher/mostrar cabeçalho"></button>
++  </div>
+   <section class="session-window" data-nebula-soneto-window data-ns-score-player hidden aria-label="Trilha Soneto">
+     <header>
+       <strong data-score-title></strong>
+@@ -10947,11 +10952,14 @@
+ </section>
+ 
+   <div class="wrap">
+-    <div class="header">
++    <div class="header" id="npMainHeader">
+       <div style="height:39px; width:39px;" class="orb" aria-hidden="true"></div>
+       <div class="brand">Nebula Pro</div>
+       <button id="listenBtn" class="listen">Listen</button>
+     </div>
++    <button type="button" id="fGrip" data-np-header-grip data-tts-ignore
++      aria-controls="npMainHeader" aria-expanded="true"
++      aria-label="Recolher cabeçalho do Nébula" title="Toque ou arraste para recolher/mostrar cabeçalho"></button>
+ 
+ <!-- Mini Player c/ Slider -->
+   <nav id="nebulaShelfTabs" aria-label="Estantes do Nébula" data-tts-ignore>
+@@ -19204,5 +19212,112 @@
+ }
+ #nebulaVaultList .nv-beauty-preview { margin-block: 6px; }
+ </style>
++
++<!-- Δ7 · alça do header recuperada de Sumbus-Nebula-Factual-Beauty-Root-D7
++     fGrip/fNav: 78px, traço 36×4, toque e gesto vertical.
++     Adaptada aos dois headers reais da NP. Sem importar o painel factual. -->
++<style id="np-sumbus-header-grip-d7">
++#root #fGrip,
++#nebulaSliceDialog #fNav {
++  touch-action: none;
++  display: grid !important;
++  place-items: center;
++  width: 78px;
++  min-width: 78px;
++  max-width: 78px;
++  height: 34px;
++  min-height: 34px;
++  margin: 0 auto;
++  padding: 0;
++  border: 0;
++  border-radius: 22px;
++  color: inherit;
++  cursor: pointer;
++  background: transparent !important;
++  box-shadow: none !important;
++  -webkit-tap-highlight-color: transparent;
++  -webkit-user-select: none;
++  user-select: none;
++}
++#root #fGrip::before,
++#nebulaSliceDialog #fNav::before {
++  content: '';
++  width: 36px;
++  height: 4px;
++  border-radius: 8px;
++  background: currentColor;
++  opacity: .42;
++}
++#root #fGrip:focus-visible,
++#nebulaSliceDialog #fNav:focus-visible {
++  outline: 2px solid currentColor;
++  outline-offset: -3px;
++}
++#root #npMainHeader[hidden],
++#nebulaSliceDialog #npSliceHeader[hidden] {
++  display: none !important;
++}
++/* Mantém exatamente uma linha de grid para o cabeçalho + alça.
++   O Soneto, a leitura rolável e a navegação continuam em suas linhas. */
++#nebulaSliceDialog > .fNav-wrap {
++  min-width: 0;
++  width: 100%;
++  align-self: start;
++}
++#nebulaSliceDialog #fNav {
++  height: 28px;
++  min-height: 28px;
++}
++</style>
++<script id="np-sumbus-header-grip-runtime-d7">
++(() => {
++  'use strict';
++  function bindGrip(id, name) {
++    const grip = document.getElementById(id);
++    const head = document.getElementById(grip?.getAttribute('aria-controls'));
++    if (!grip || !head || grip.dataset.npGripReady) return;
++    grip.dataset.npGripReady = '1';
++
++    function fold(value) {
++      head.hidden = value;
++      grip.setAttribute('aria-expanded', String(!value));
++      grip.setAttribute('aria-label', (value ? 'Mostrar' : 'Recolher') + ' cabeçalho ' + name);
++    }
++
++    // Um gesto tem um único resultado: toque alterna, cima recolhe, baixo mostra.
++    // O clique nativo continua disponível para teclado e tecnologias assistivas.
++    let start = null;
++    let swallowClick = false;
++    grip.addEventListener('pointerdown', event => {
++      if (!event.isPrimary || event.button !== 0) return;
++      swallowClick = false;
++      start = { id: event.pointerId, y: event.clientY };
++      try { grip.setPointerCapture(event.pointerId); } catch (_) {}
++    });
++    grip.addEventListener('pointerup', event => {
++      if (!start || event.pointerId !== start.id) return;
++      const dy = event.clientY - start.y;
++      start = null;
++      if (Math.abs(dy) >= 9) {
++        swallowClick = true;
++        fold(dy < 0);
++      }
++    });
++    grip.addEventListener('pointercancel', () => { start = null; swallowClick = false; });
++    grip.addEventListener('lostpointercapture', () => { start = null; });
++    grip.addEventListener('click', event => {
++      if (swallowClick && event.detail !== 0) {
++        swallowClick = false;
++        return;
++      }
++      swallowClick = false;
++      fold(!head.hidden);
++    });
++    fold(head.hidden);
++  }
++  bindGrip('fGrip', 'do Nébula');
++  bindGrip('fNav', 'da leitura');
++})();
++</script>
+ </body></html>
+ 

@@ -1,0 +1,85 @@
+/* Δ7 · visual somente. Mantém a área de toque e o motor original. */
+#nebulaSliceDialog #nsMode {
+  color: var(--kob-voice-primary, var(--ns-accent)) !important;
+  background: transparent !important;
+}
+#root #fGrip::before,
+#nebulaSliceDialog #fNav::before {
+  background: var(--kob-voice-primary, currentColor);
+  transform: scale(.58);
+  opacity: .25;
+  filter: grayscale(1);
+  transition: transform .2s ease, opacity .2s ease, filter .2s ease;
+}
+#root #fGrip:is(:active,:focus-visible)::before,
+#nebulaSliceDialog #fNav:is(:active,:focus-visible)::before {
+  transform: scale(1);
+  opacity: .65;
+  filter: grayscale(0);
+}
+@media (hover:hover) and (pointer:fine) {
+  #root #fGrip:hover::before,
+  #nebulaSliceDialog #fNav:hover::before {
+    transform: scale(1);
+    opacity: .65;
+    filter: grayscale(0);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #root #fGrip::before, #nebulaSliceDialog #fNav::before { transition:none; }
+}
+
+
+/* Outline Idle + Library · visual only, frozen original assets */
+#libCard,#libCard.is-collapsed{
+  position:fixed!important;left:auto!important;right:0!important;
+  top:var(--lib-drawer-top)!important;bottom:var(--lib-drawer-bottom)!important;
+  width:var(--lib-drawer-w)!important;max-height:none!important;
+  --lib-handle-w:46px!important;padding:0!important;overflow:hidden!important;
+  opacity:1!important;
+}
+html[data-theme] #libCard{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+#libCard > .np-lib-scroll{
+  position:absolute;inset:0 0 0 var(--lib-handle-w);
+  margin:0!important;padding:14px;overflow:auto;overflow-x:hidden;overscroll-behavior:contain;
+  min-width:0;min-height:0;box-sizing:border-box;border-radius:18px 0 0 18px;
+  background:var(--ns-panel);color:var(--ns-ink);
+  scrollbar-width:thin;-webkit-overflow-scrolling:touch;
+}
+#libCard:not(.is-open)>.np-lib-scroll{visibility:hidden;pointer-events:none;overflow:hidden}
+#libCard.is-open>.np-lib-scroll{visibility:visible;pointer-events:auto}
+#libCard .lib-drawer-handle,#libCard.is-open .lib-drawer-handle{
+  position:absolute!important;left:0!important;top:50%!important;transform:translateY(-50%)!important;
+  width:var(--lib-handle-w)!important;height:132px!important;
+  border:0!important;border-radius:0 19px 19px 0!important;
+  background:linear-gradient(180deg,rgba(122,87,255,.95),rgba(92,198,255,.95))!important;
+  color:white!important;box-shadow:0 8px 20px #18284a36!important;
+}
+#libCard .lib-drawer-handle::before{content:none!important}
+#libCard .lib-drawer-handle span{font-size:11px;opacity:1!important;color:#fff!important;text-shadow:0 1px 4px #23355060}
+#libCard.is-open .lib-drawer-handle{background:linear-gradient(180deg,rgba(122,87,255,.88),rgba(92,198,255,.88))!important}
+#libCard.is-open.is-collapsed .row,#libCard.is-open.is-collapsed .i-row{display:flex!important}
+#libCard.is-open.is-collapsed :is(#usageVal,#countInfo){display:inline!important}
+#libCard #libToggleBtn{position:static;margin:0 0 8px;color:var(--ns-ink);background:transparent}
+#libCard .np-lib-scroll :is(.item,.nv-doc-card,.nv-beauty-preview,.card){min-width:0}
+#libCard .np-lib-scroll #items>.item{min-width:min(84%,270px);flex-basis:min(84%,270px)}
+#libCard .np-lib-scroll .nv-doc-card{width:100%;min-width:0;box-sizing:border-box}
+html:is([data-theme=day],[data-theme=light]) #libCard .np-lib-scroll{
+ background:linear-gradient(145deg,#f9fbfe,#edf3f8)!important;color:#1b2c3c!important;
+ --ns-ink:#1b2c3c;--ns-muted:#3f566b;--ns-panel:#f9fbfd;--ns-edge:#67839b55;
+}
+html:is([data-theme=day],[data-theme=light]) #libCard .np-lib-scroll :is(.item,.nv-doc-card,.nv-beauty-preview,.settings,.chip,.card,.ns-monada-block){
+ background:#f7faff!important;color:#1b2c3c!important;border-color:#7890a533!important;
+}
+html:is([data-theme=day],[data-theme=light]) #libCard .np-lib-scroll :is(.name,.size,.item-snippet,.page-badge,.muted,h2,h3,p,li,span,button,select,input,td,th,label){color:#25374b!important}
+html:is([data-theme=day],[data-theme=light]) #libCard .np-lib-scroll :is(button,select,input){border-color:#7890a54d!important}
+#libCard [data-np-selected],#nebulaSarauTrack [data-np-selected],#nsCopy [data-np-selected],#nebulaDeckBody [data-np-selected]{outline:1px solid var(--kob-voice-primary,#81d8d0)!important;outline-offset:1px}
+#nebulaSliceDialog #nsMode{inline-size:32px;min-width:32px;block-size:40px;padding:2px!important;border-radius:999px!important}
+#npPlayerFold{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;min-height:0;margin:0;padding:0;border-radius:50%;font-size:14px}
+#playerDock.np-folded .player-wrap>.player-top{display:flex!important;justify-content:center;padding:0!important;min-height:0!important}
+#playerDock.np-folded .player-top>:not(.nq-actions),#playerDock.np-folded .nq-actions>:not(#npPlayerFold){display:none!important}
+#playerDock.np-folded .nq-actions{display:flex!important;padding:0!important;min-height:0!important;background:transparent!important;border:0!important}
+#playerDock.np-folded .player-wrap{padding:0!important;min-height:0!important}
+#playerDock.np-folded{min-height:0!important;padding:0!important}
+#libCard #nebulaVaultPanel{border-radius:18px;padding:8px;background:color-mix(in srgb,var(--ns-panel) 92%,var(--ns-ink));margin:6px 0}
+@media(max-width:560px){#libCard,#libCard.is-collapsed{--lib-handle-w:42px!important}}

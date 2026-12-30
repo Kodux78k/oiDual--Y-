@@ -1,0 +1,30 @@
+/* Δ7 · visual somente. Mantém a área de toque e o motor original. */
+#nebulaSliceDialog #nsMode {
+  color: var(--kob-voice-primary, var(--ns-accent)) !important;
+  background: transparent !important;
+}
+#root #fGrip::before,
+#nebulaSliceDialog #fNav::before {
+  background: var(--kob-voice-primary, currentColor);
+  transform: scale(.58);
+  opacity: .25;
+  filter: grayscale(1);
+  transition: transform .2s ease, opacity .2s ease, filter .2s ease;
+}
+#root #fGrip:is(:active,:focus-visible)::before,
+#nebulaSliceDialog #fNav:is(:active,:focus-visible)::before {
+  transform: scale(1);
+  opacity: .65;
+  filter: grayscale(0);
+}
+@media (hover:hover) and (pointer:fine) {
+  #root #fGrip:hover::before,
+  #nebulaSliceDialog #fNav:hover::before {
+    transform: scale(1);
+    opacity: .65;
+    filter: grayscale(0);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #root #fGrip::before, #nebulaSliceDialog #fNav::before { transition:none; }
+}
